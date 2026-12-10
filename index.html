@@ -1,0 +1,2435 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17334b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>QualiReport</title>
+
+<style>
+:root {
+    --primary: #17334b;
+    --background: #f1f4f8;
+    --red: #d4544d;
+    --green: #729c48;
+    --orange: #e88b39;
+    --yellow: #e5c32c;
+    --border: #dce2e8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: #243447;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 22px 16px;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: 26px;
+}
+
+header p {
+    margin: 0;
+    font-size: 13px;
+    opacity: .8;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 14px;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+nav button {
+    flex: 1;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px #00000006;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 18px;
+    color: var(--primary);
+}
+
+h3 {
+    font-size: 15px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cdd5df;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    background: white;
+    color: #243447;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid #759ab7;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #e9eef4;
+    color: var(--primary);
+}
+
+button.danger {
+    background: #b83d36;
+}
+
+button.success {
+    background: #427a38;
+}
+
+button.full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small {
+    color: #697888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.photo-box {
+    border: 2px dashed #cdd5df;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 15px;
+    text-align: center;
+    background: #f8fafc;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    touch-action: none;
+    display: block;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.toolbar button {
+    padding: 10px;
+}
+
+.toolbar input[type=color] {
+    width: 45px;
+    height: 40px;
+    padding: 3px;
+}
+
+.levels {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 18px;
+}
+
+.levels button {
+    flex: 1;
+    color: #222;
+    border: 3px solid transparent;
+}
+
+.levels button.active {
+    border-color: #17334b;
+    box-shadow: 0 0 0 2px #dbe5ee;
+}
+
+.level-fort {
+    background: var(--red);
+}
+
+.level-moyen {
+    background: var(--orange);
+}
+
+.level-faible {
+    background: var(--yellow);
+}
+
+.matrix {
+    display: grid;
+    grid-template-columns: 60px repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    margin: 12px 0;
+}
+
+.matrix-header {
+    background: #e7ecf1;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.matrix-label {
+    background: #e7ecf1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.matrix-cell {
+    min-height: 83px;
+    position: relative;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    padding: 0;
+    color: #222;
+}
+
+.matrix-cell.red {
+    background: var(--red);
+}
+
+.matrix-cell.green {
+    background: var(--green);
+}
+
+.matrix-cell.mixed {
+    background: linear-gradient(
+        to bottom right,
+        var(--red) 50%,
+        var(--green) 50%
+    );
+}
+
+.matrix-cell.selected {
+    border: 3px solid #142b40;
+    outline: 2px solid white;
+    outline-offset: -5px;
+}
+
+.deep {
+    position: absolute;
+    top: 7px;
+    left: 3px;
+    font-size: 9px;
+}
+
+.surface {
+    position: absolute;
+    bottom: 7px;
+    right: 3px;
+    font-size: 9px;
+}
+
+.check {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: white;
+    color: #17334b;
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.result {
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    background: #edf0f4;
+}
+
+.result.red {
+    background: #fbe4e2;
+    color: #a82d26;
+}
+
+.result.green {
+    background: #e4efdc;
+    color: #37652c;
+}
+
+.history-item {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.history-actions button {
+    flex: 1;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.report-table td {
+    padding: 9px;
+    border: 1px solid #d5dce3;
+    overflow-wrap: anywhere;
+}
+
+.report-table td:first-child {
+    background: #f0f3f6;
+    font-weight: bold;
+    width: 35%;
+}
+
+.report-photo {
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    margin: 10px 0;
+}
+
+.report-section {
+    margin-bottom: 18px;
+    break-inside: avoid;
+}
+
+.report-title {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 12px;
+}
+
+.report-result {
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #758393;
+    font-size: 12px;
+}
+
+@media (max-width: 370px) {
+    main {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .matrix {
+        grid-template-columns: 48px repeat(4, minmax(0, 1fr));
+    }
+
+    .matrix-label {
+        font-size: 9px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+
+    #printArea {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .card {
+        border: none;
+        box-shadow: none;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>▣ QualiReport</h1>
+    <p>Rapports de non-conformité — Contrôle qualité</p>
+</header>
+
+<main>
+
+<nav>
+    <button onclick="newReport()">＋ Nouveau</button>
+    <button class="secondary" onclick="showHistory()">
+        Historique
+    </button>
+    <button class="secondary" onclick="showSettings()">
+        ⚙
+    </button>
+</nav>
+
+<div id="formPage">
+
+    <div class="card">
+        <h2>01 — Identification</h2>
+
+        <label>Famille de pièces *</label>
+        <input id="family" list="familyList"
+               placeholder="Famille de pièces">
+        <datalist id="familyList"></datalist>
+
+        <label>Référence pièce *</label>
+        <input id="reference" list="referenceList"
+               placeholder="Référence">
+        <datalist id="referenceList"></datalist>
+
+        <div class="grid">
+            <div>
+                <label>N° de commande</label>
+                <input id="order"
+                       placeholder="Facultatif">
+            </div>
+            <div>
+                <label>Quantité impactée</label>
+                <input id="quantity" type="number"
+                       min="1" step="1"
+                       placeholder="Facultatif">
+            </div>
+        </div>
+
+        <label>Date du constat</label>
+        <input id="date" type="date">
+    </div>
+
+    <div class="card">
+        <h2>02 — Défaut constaté</h2>
+
+        <label>Type de défaut *</label>
+        <input id="defect" list="defectList"
+               placeholder="Rayure, choc, marque...">
+        <datalist id="defectList"></datalist>
+
+        <label>Description du défaut</label>
+        <textarea id="description"
+                  placeholder="Description facultative"></textarea>
+
+        <div class="photo-box">
+            <h3>📷 Photo avant correction</h3>
+
+            <input type="file" id="fileBefore"
+                   accept="image/*"
+                   capture="environment"
+                   onchange="loadPhoto(event, 'before')">
+
+            <div id="editorBefore" class="hidden">
+
+                <div class="toolbar">
+                    <input type="color"
+                           id="colorBefore"
+                           value="#ff0000">
+
+                    <button class="secondary"
+                            onclick="undoPhoto('before')">
+                        ↶ Annuler
+                    </button>
+
+                    <button class="secondary"
+                            onclick="resetPhoto('before')">
+                        Effacer tracés
+                    </button>
+
+                    <button class="danger"
+                            onclick="removePhoto('before')">
+                        Supprimer
+                    </button>
+                </div>
+
+                <canvas id="canvasBefore"></canvas>
+
+                <p class="small">
+                    Dessine directement sur la photo
+                    avec ton doigt pour entourer le défaut.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>03 — Analyse sensorielle initiale</h2>
+
+        <label>Niveau d'exigence *</label>
+
+        <div class="levels">
+            <button id="levelFort"
+                    class="level-fort"
+                    onclick="setLevel('Fort')">
+                Fort
+            </button>
+
+            <button id="levelMoyen"
+                    class="level-moyen"
+                    onclick="setLevel('Moyen')">
+                Moyen
+            </button>
+
+            <button id="levelFaible"
+                    class="level-faible"
+                    onclick="setLevel('Faible')">
+                Faible
+            </button>
+        </div>
+
+        <p class="small">
+            Sélectionne la case correspondant
+            à ton observation.
+        </p>
+
+        <div id="matrixBefore"></div>
+
+        <div id="depthBefore" class="hidden">
+            <label>Nature du défaut</label>
+            <select id="depthSelectBefore"
+                    onchange="setDepth('before', this.value)">
+                <option value="">Sélectionner</option>
+                <option value="profond">Profond</option>
+                <option value="surface">En surface</option>
+            </select>
+        </div>
+
+        <div id="resultBefore" class="result">
+            Analyse à réaliser
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>04 — Passe supplémentaire</h2>
+
+        <label>Une passe supplémentaire a-t-elle été réalisée ?</label>
+
+        <select id="extraPass" onchange="togglePass()">
+            <option value="non">Non — Gamme normale</option>
+            <option value="oui">Oui — Passe supplémentaire</option>
+        </select>
+
+        <div id="passDetails" class="hidden">
+
+            <label>Description de la passe supplémentaire *</label>
+
+            <input id="passDescription"
+                   list="passList"
+                   placeholder="Ex. : passe de finition">
+
+            <datalist id="passList"></datalist>
+
+            <div class="photo-box">
+                <h3>📷 Photo après correction</h3>
+
+                <input type="file" id="fileAfter"
+                       accept="image/*"
+                       capture="environment"
+                       onchange="loadPhoto(event, 'after')">
+
+                <div id="editorAfter" class="hidden">
+
+                    <div class="toolbar">
+
+                        <input type="color"
+                               id="colorAfter"
+                               value="#ff0000">
+
+                        <button class="secondary"
+                                onclick="undoPhoto('after')">
+                            ↶ Annuler
+                        </button>
+
+                        <button class="secondary"
+                                onclick="resetPhoto('after')">
+                            Effacer tracés
+                        </button>
+
+                        <button class="danger"
+                                onclick="removePhoto('after')">
+                            Supprimer
+                        </button>
+
+                    </div>
+
+                    <canvas id="canvasAfter"></canvas>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="afterSection" class="card hidden">
+
+        <h2>05 — Analyse sensorielle après correction</h2>
+
+        <p>
+            Niveau d'exigence :
+            <strong id="afterLevel"></strong>
+        </p>
+
+        <label>État du défaut après correction</label>
+
+        <select id="afterStatus" onchange="toggleAfterStatus()">
+            <option value="present">Défaut encore observable</option>
+            <option value="absent">Défaut totalement disparu</option>
+        </select>
+
+        <div id="afterMatrixSection">
+
+            <div id="matrixAfter"></div>
+
+            <div id="depthAfter" class="hidden">
+
+                <label>Nature du défaut</label>
+
+                <select id="depthSelectAfter"
+                        onchange="setDepth('after', this.value)">
+                    <option value="">Sélectionner</option>
+                    <option value="profond">Profond</option>
+                    <option value="surface">En surface</option>
+                </select>
+
+            </div>
+        </div>
+
+        <div id="resultAfter" class="result">
+            Analyse à réaliser
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>06 — Conclusion</h2>
+
+        <div id="comparison" class="result">
+            En attente des analyses
+        </div>
+
+        <label>Observations complémentaires</label>
+
+        <textarea id="notes"
+                  placeholder="Commentaires, remarques..."></textarea>
+
+        <button class="full success"
+                onclick="saveReport(false)">
+            ✓ Enregistrer le rapport
+        </button>
+
+        <button class="full secondary"
+                onclick="saveReport(true)">
+            Enregistrer le brouillon
+        </button>
+
+        <button class="full"
+                onclick="previewCurrent()">
+            📄 Aperçu / Générer le PDF
+        </button>
+
+    </div>
+
+</div>
+
+<div id="historyPage" class="hidden">
+
+    <div class="card">
+        <h2>Historique des rapports</h2>
+
+        <input id="search"
+               placeholder="Rechercher une référence, un défaut..."
+               oninput="renderHistory()">
+    </div>
+
+    <div id="historyList"></div>
+
+</div>
+
+<div id="settingsPage" class="hidden">
+
+    <div class="card">
+
+        <h2>Sauvegarde des données</h2>
+
+        <p class="small">
+            Les rapports et les photos sont enregistrés
+            dans le navigateur de cet appareil.
+            Pense à effectuer régulièrement une sauvegarde.
+        </p>
+
+        <button class="full"
+                onclick="exportBackup()">
+            Exporter les données
+        </button>
+
+        <label>Restaurer une sauvegarde JSON</label>
+
+        <input type="file"
+               accept=".json,application/json"
+               onchange="importBackup(event)">
+
+    </div>
+
+    <div class="card">
+        <h2>À propos</h2>
+        <p>QualiReport — Version 1.0</p>
+        <p class="small">
+            Application locale de remontée
+            des non-conformités.
+            Aucun rapport n'est envoyé à un serveur.
+        </p>
+    </div>
+
+</div>
+
+<div id="previewPage" class="hidden">
+
+    <div class="card no-print">
+
+        <button class="full success"
+                onclick="window.print()">
+            📄 Imprimer / Enregistrer en PDF
+        </button>
+
+        <button class="full secondary"
+                onclick="showPage('form')">
+            Retour au formulaire
+        </button>
+
+    </div>
+
+    <div id="printArea" class="card"></div>
+
+</div>
+
+</main>
+
+<footer>
+    QualiReport — Gestion des non-conformités
+</footer>
+
+<script>
+
+// ============================================
+// CONFIGURATION DES TABLEAUX SENSORIELS
+// 0 = rouge
+// 1 = vert
+// 2 = case mixte profond / surface
+// ============================================
+
+const MATRICES = {
+    Fort: [
+        [0, 0, 0, 0],
+        [0, 0, 2, 1],
+        [0, 2, 1, 1]
+    ],
+
+    Moyen: [
+        [0, 0, 0, 0],
+        [0, 2, 1, 1],
+        [0, 1, 1, 1]
+    ],
+
+    Faible: [
+        [0, 0, 0, 1],
+        [0, 1, 1, 1],
+        [1, 1, 1, 1]
+    ]
+};
+
+const ROWS = [
+    "Global",
+    "Standard",
+    "Renforcé"
+];
+
+const COLS = [
+    "2 sens, 2 effets lumières",
+    "2 sens, 1 effet lumière",
+    "1 sens, 2 effets lumières",
+    "1 sens, 1 effet lumière"
+];
+
+const $ = id => document.getElementById(id);
+
+let level = "Fort";
+let currentId = null;
+let db = null;
+
+function emptyAnalysis() {
+    return {
+        row: null,
+        col: null,
+        depth: ""
+    };
+}
+
+let analyses = {
+    before: emptyAnalysis(),
+    after: emptyAnalysis()
+};
+
+function emptyPhoto() {
+    return {
+        original: null,
+        annotated: null,
+        strokes: []
+    };
+}
+
+let photos = {
+    before: emptyPhoto(),
+    after: emptyPhoto()
+};
+
+function suffix(side) {
+    return side === "before" ? "Before" : "After";
+}
+
+function localDate() {
+    const d = new Date();
+
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
+}
+
+// ============================================
+// BASE DE DONNÉES LOCALE INDEXEDDB
+// ============================================
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(
+            "QualiReportDB", 1
+        );
+
+        request.onupgradeneeded = event => {
+
+            const database = event.target.result;
+
+            if (!database.objectStoreNames.contains("reports")) {
+
+                database.createObjectStore("reports", {
+                    keyPath: "id"
+                });
+            }
+        };
+
+        request.onsuccess = () => {
+            db = request.result;
+            resolve(db);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
+    });
+}
+
+function databaseAction(mode, action) {
+
+    return new Promise((resolve, reject) => {
+
+        if (!db) {
+            reject(new Error("Base de données indisponible"));
+            return;
+        }
+
+        const transaction = db.transaction(
+            "reports", mode
+        );
+
+        const store = transaction.objectStore("reports");
+
+        let request;
+
+        try {
+            request = action(store);
+        } catch (error) {
+            reject(error);
+            return;
+        }
+
+        transaction.oncomplete = () => {
+            resolve(request.result);
+        };
+
+        transaction.onerror = () => {
+            reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
+            reject(transaction.error || new Error("Transaction annulée"));
+        };
+    });
+}
+
+function getReports() {
+    return databaseAction(
+        "readonly",
+        store => store.getAll()
+    );
+}
+
+function getReport(id) {
+    return databaseAction(
+        "readonly",
+        store => store.get(id)
+    );
+}
+
+function putReport(report) {
+    return databaseAction(
+        "readwrite",
+        store => store.put(report)
+    );
+}
+
+function deleteStoredReport(id) {
+    return databaseAction(
+        "readwrite",
+        store => store.delete(id)
+    );
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+function showPage(page) {
+
+    ["form", "history", "settings", "preview"]
+        .forEach(name => {
+
+            $(name + "Page").classList.toggle(
+                "hidden",
+                name !== page
+            );
+        });
+
+    window.scrollTo(0, 0);
+}
+
+function newReport(force = false) {
+
+    if (!force && ($("family").value || $("reference").value ||
+        $("defect").value || photos.before.original ||
+        photos.after.original)) {
+
+        if (!confirm("Créer un nouveau rapport ? Les modifications non enregistrées seront perdues.")) {
+            return;
+        }
+    }
+
+    currentId = null;
+
+    [
+        "family",
+        "reference",
+        "order",
+        "quantity",
+        "defect",
+        "description",
+        "passDescription",
+        "notes"
+    ].forEach(id => $(id).value = "");
+
+    $("date").value = localDate();
+    $("extraPass").value = "non";
+    $("afterStatus").value = "present";
+
+    analyses = {
+        before: emptyAnalysis(),
+        after: emptyAnalysis()
+    };
+
+    removePhoto("before");
+    removePhoto("after");
+
+    setLevel("Fort");
+    togglePass();
+    toggleAfterStatus();
+    showPage("form");
+}
+
+async function showHistory() {
+    showPage("history");
+    await renderHistory();
+}
+
+function showSettings() {
+    showPage("settings");
+}
+
+// ============================================
+// ANALYSES SENSORIELLES
+// ============================================
+
+function setLevel(value) {
+
+    if (!MATRICES[value]) return;
+
+    if (level !== value) {
+        analyses.before = emptyAnalysis();
+        analyses.after = emptyAnalysis();
+    }
+
+    level = value;
+
+    ["Fort", "Moyen", "Faible"].forEach(name => {
+
+        $("level" + name).classList.toggle(
+            "active",
+            name === level
+        );
+    });
+
+    $("afterLevel").textContent = level;
+
+    renderMatrix("before");
+    renderMatrix("after");
+    updateResults();
+}
+
+function renderMatrix(side) {
+
+    const container = $("matrix" + suffix(side));
+    const selected = analyses[side];
+
+    let html = '<div class="matrix">';
+
+    html += '<div class="matrix-header">' +
+        escapeHTML(level) + '</div>';
+
+    COLS.forEach(column => {
+
+        html += '<div class="matrix-header">' +
+            escapeHTML(column) + '</div>';
+    });
+
+    MATRICES[level].forEach((row, rowIndex) => {
+
+        html += '<div class="matrix-label">' +
+            ROWS[rowIndex] + '</div>';
+
+        row.forEach((value, colIndex) => {
+
+            const type =
+                value === 0 ? "red" :
+                value === 1 ? "green" : "mixed";
+
+            const active =
+                selected.row === rowIndex &&
+                selected.col === colIndex;
+
+            const title = ROWS[rowIndex] + ", " +
+                COLS[colIndex] + ", " +
+                (value === 0 ? "Zone rouge" :
+                 value === 1 ? "Zone verte" :
+                 "Profond ou en surface");
+
+            html += `
+                <button type="button"
+                    aria-label="${escapeHTML(title)}"
+                    aria-pressed="${active}"
+                    class="matrix-cell ${type} ${active ? "selected" : ""}"
+                    onclick="selectCell('${side}', ${rowIndex}, ${colIndex})">
+            `;
+
+            if (value === 2) {
+
+                html += `
+                    <span class="deep">Profond</span>
+                    <span class="surface">Surface</span>
+                `;
+            }
+
+            if (active) {
+                html += '<span class="check">✓</span>';
+            }
+
+            html += "</button>";
+        });
+    });
+
+    html += "</div>";
+
+    container.innerHTML = html;
+
+    const mixed =
+        selected.row !== null &&
+        selected.col !== null &&
+        MATRICES[level][selected.row][selected.col] === 2;
+
+    $("depth" + suffix(side)).classList.toggle(
+        "hidden",
+        !mixed
+    );
+
+    $("depthSelect" + suffix(side)).value =
+        selected.depth || "";
+}
+
+function selectCell(side, row, col) {
+
+    analyses[side] = {
+        row,
+        col,
+        depth: ""
+    };
+
+    renderMatrix(side);
+    updateResults();
+}
+
+function setDepth(side, value) {
+    analyses[side].depth = value;
+    updateResults();
+}
+
+function getResult(side, analysis = analyses[side],
+                   requirement = level,
+                   status = $("afterStatus").value) {
+
+    if (side === "after" && status === "absent") {
+        return "absent";
+    }
+
+    if (!analysis ||
+        analysis.row === null ||
+        analysis.col === null) {
+
+        return "pending";
+    }
+
+    const value =
+        MATRICES[requirement]?.[analysis.row]?.[analysis.col];
+
+    if (value === 0) return "red";
+    if (value === 1) return "green";
+
+    if (value === 2) {
+
+        if (analysis.depth === "profond") return "red";
+        if (analysis.depth === "surface") return "green";
+    }
+
+    return "pending";
+}
+
+function resultText(result) {
+
+    return {
+        red: "Zone rouge — Non acceptable",
+        green: "Zone verte — Acceptable",
+        absent: "Défaut totalement disparu",
+        pending: "Analyse à réaliser"
+    }[result] || "Analyse à réaliser";
+}
+
+function renderResult(id, result) {
+
+    const element = $(id);
+
+    element.className = "result";
+
+    if (result === "red") {
+        element.classList.add("red");
+    }
+
+    if (result === "green" || result === "absent") {
+        element.classList.add("green");
+    }
+
+    element.textContent = resultText(result);
+}
+
+function comparisonText(before, after, extraPass) {
+
+    if (before === "pending") {
+        return "Analyse initiale à compléter";
+    }
+
+    if (extraPass === "non") {
+        return "Gamme normale — " + resultText(before);
+    }
+
+    if (after === "pending") {
+        return "Analyse après correction à compléter";
+    }
+
+    if (after === "absent") {
+        return "Défaut totalement disparu après correction";
+    }
+
+    if (before === "red" && after === "green") {
+        return "Rouge → Vert : correction efficace";
+    }
+
+    if (before === "red" && after === "red") {
+        return "Rouge → Rouge : défaut toujours non acceptable";
+    }
+
+    if (before === "green" && after === "green") {
+        return "Vert → Vert : maintien en zone acceptable";
+    }
+
+    if (before === "green" && after === "red") {
+        return "Vert → Rouge : dégradation du résultat";
+    }
+
+    return "Contrôle à compléter";
+}
+
+function updateResults() {
+
+    const before = getResult("before");
+    const after = getResult("after");
+    const extraPass = $("extraPass").value;
+
+    renderResult("resultBefore", before);
+    renderResult("resultAfter", after);
+
+    $("comparison").textContent =
+        comparisonText(before, after, extraPass);
+
+    $("comparison").className = "result";
+
+    const finalResult =
+        extraPass === "oui" ? after : before;
+
+    if (finalResult === "red") {
+        $("comparison").classList.add("red");
+    }
+
+    if (finalResult === "green" || finalResult === "absent") {
+        $("comparison").classList.add("green");
+    }
+}
+
+function togglePass() {
+
+    const visible = $("extraPass").value === "oui";
+
+    $("passDetails").classList.toggle("hidden", !visible);
+    $("afterSection").classList.toggle("hidden", !visible);
+
+    updateResults();
+}
+
+function toggleAfterStatus() {
+
+    const absent = $("afterStatus").value === "absent";
+
+    $("afterMatrixSection").classList.toggle(
+        "hidden",
+        absent
+    );
+
+    updateResults();
+}
+
+// ============================================
+// PHOTOS ET ANNOTATIONS
+// ============================================
+
+function readImage(source) {
+
+    return new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = source;
+    });
+}
+
+async function loadPhoto(event, side) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    try {
+
+        const image = await readImage(url);
+
+        const canvas = $("canvas" + suffix(side));
+
+        const ratio = Math.min(
+            1,
+            1600 / Math.max(image.width, image.height)
+        );
+
+        canvas.width = Math.round(image.width * ratio);
+        canvas.height = Math.round(image.height * ratio);
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.drawImage(
+            image, 0, 0,
+            canvas.width, canvas.height
+        );
+
+        const original = canvas.toDataURL(
+            "image/jpeg", 0.88
+        );
+
+        photos[side] = {
+            original,
+            annotated: original,
+            strokes: []
+        };
+
+        $("editor" + suffix(side))
+            .classList.remove("hidden");
+
+    } catch (error) {
+
+        alert("Impossible de lire cette photo.");
+
+    } finally {
+
+        URL.revokeObjectURL(url);
+    }
+}
+
+function drawStroke(ctx, stroke) {
+
+    if (!stroke.points.length) return;
+
+    ctx.strokeStyle = stroke.color;
+    ctx.fillStyle = stroke.color;
+    ctx.lineWidth = stroke.width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        stroke.points[0].x,
+        stroke.points[0].y
+    );
+
+    stroke.points.slice(1).forEach(point => {
+        ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.stroke();
+
+    if (stroke.points.length === 1) {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            stroke.points[0].x,
+            stroke.points[0].y,
+            stroke.width / 2,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+    }
+}
+
+function enableDrawing(side) {
+
+    const canvas = $("canvas" + suffix(side));
+    const ctx = canvas.getContext("2d");
+
+    let stroke = null;
+    let pointerId = null;
+
+    function point(event) {
+
+        const rect = canvas.getBoundingClientRect();
+
+        return {
+            x: (event.clientX - rect.left) *
+                canvas.width / rect.width,
+
+            y: (event.clientY - rect.top) *
+                canvas.height / rect.height
+        };
+    }
+
+    canvas.addEventListener("pointerdown", event => {
+
+        if (!photos[side].original || stroke) return;
+
+        event.preventDefault();
+
+        pointerId = event.pointerId;
+
+        canvas.setPointerCapture(pointerId);
+
+        stroke = {
+            color: $("color" + suffix(side)).value,
+            width: Math.max(4, canvas.width / 180),
+            points: [point(event)]
+        };
+
+        drawStroke(ctx, stroke);
+    });
+
+    canvas.addEventListener("pointermove", event => {
+
+        if (!stroke || event.pointerId !== pointerId) return;
+
+        event.preventDefault();
+
+        const next = point(event);
+
+        const previous =
+            stroke.points[stroke.points.length - 1];
+
+        drawStroke(ctx, {
+            color: stroke.color,
+            width: stroke.width,
+            points: [previous, next]
+        });
+
+        stroke.points.push(next);
+    });
+
+    function finish(event) {
+
+        if (!stroke || event.pointerId !== pointerId) return;
+
+        photos[side].strokes.push(stroke);
+
+        photos[side].annotated = canvas.toDataURL(
+            "image/jpeg", 0.9
+        );
+
+        stroke = null;
+        pointerId = null;
+    }
+
+    canvas.addEventListener("pointerup", finish);
+    canvas.addEventListener("pointercancel", finish);
+    canvas.addEventListener("lostpointercapture", finish);
+}
+
+async function redrawPhoto(side) {
+
+    const photo = photos[side];
+
+    if (!photo.original) return;
+
+    const image = await readImage(photo.original);
+
+    if (photos[side] !== photo) return;
+
+    const canvas = $("canvas" + suffix(side));
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = image.width;
+    canvas.height = image.height;
+
+    ctx.drawImage(image, 0, 0);
+
+    photo.strokes.forEach(stroke => {
+        drawStroke(ctx, stroke);
+    });
+
+    photo.annotated = canvas.toDataURL(
+        "image/jpeg", 0.9
+    );
+}
+
+async function undoPhoto(side) {
+
+    photos[side].strokes.pop();
+    await redrawPhoto(side);
+}
+
+async function resetPhoto(side) {
+
+    photos[side].strokes = [];
+    await redrawPhoto(side);
+}
+
+function removePhoto(side) {
+
+    photos[side] = emptyPhoto();
+
+    const s = suffix(side);
+
+    $("file" + s).value = "";
+    $("editor" + s).classList.add("hidden");
+
+    const canvas = $("canvas" + s);
+
+    canvas.getContext("2d").clearRect(
+        0, 0, canvas.width, canvas.height
+    );
+}
+
+// ============================================
+// CRÉATION ET ENREGISTREMENT DES RAPPORTS
+// ============================================
+
+function generateId() {
+
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
+function collectReport() {
+
+    const extraPass = $("extraPass").value;
+
+    return {
+
+        id: currentId || generateId(),
+
+        updatedAt: new Date().toISOString(),
+
+        date: $("date").value,
+
+        family: $("family").value.trim(),
+
+        reference: $("reference").value.trim(),
+
+        order: $("order").value.trim(),
+
+        quantity: $("quantity").value,
+
+        defect: $("defect").value.trim(),
+
+        description: $("description").value.trim(),
+
+        extraPass,
+
+        passDescription: extraPass === "oui"
+            ? $("passDescription").value.trim() : "",
+
+        level,
+
+        before: JSON.parse(
+            JSON.stringify(analyses.before)
+        ),
+
+        after: extraPass === "oui"
+            ? JSON.parse(JSON.stringify(analyses.after))
+            : emptyAnalysis(),
+
+        afterStatus: extraPass === "oui"
+            ? $("afterStatus").value : "present",
+
+        resultBefore: getResult("before"),
+
+        resultAfter: extraPass === "oui"
+            ? getResult("after") : "pending",
+
+        photoBefore: JSON.parse(
+            JSON.stringify(photos.before)
+        ),
+
+        photoAfter: extraPass === "oui"
+            ? JSON.parse(JSON.stringify(photos.after))
+            : emptyPhoto(),
+
+        notes: $("notes").value.trim()
+    };
+}
+
+function validateReport(report) {
+
+    if (!report.family) {
+        alert("Renseigne la famille de pièces.");
+        $("family").focus();
+        return false;
+    }
+
+    if (!report.reference) {
+        alert("Renseigne la référence.");
+        $("reference").focus();
+        return false;
+    }
+
+    if (!report.defect) {
+        alert("Renseigne le type de défaut.");
+        $("defect").focus();
+        return false;
+    }
+
+    if (!report.date) {
+        alert("Renseigne la date du constat.");
+        return false;
+    }
+
+    if (report.quantity !== "" &&
+        (!Number.isInteger(Number(report.quantity)) ||
+        Number(report.quantity) < 1)) {
+
+        alert("La quantité doit être un entier positif.");
+        return false;
+    }
+
+    if (report.resultBefore === "pending") {
+
+        alert("Complète l'analyse sensorielle initiale.");
+        return false;
+    }
+
+    if (report.extraPass === "oui") {
+
+        if (!report.passDescription) {
+
+            alert("Décris la passe supplémentaire.");
+            return false;
+        }
+
+        if (report.resultAfter === "pending") {
+
+            alert("Complète l'analyse après correction.");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+async function saveReport(draft) {
+
+    const report = collectReport();
+
+    if (!draft && !validateReport(report)) return;
+
+    report.draft = draft;
+
+    try {
+
+        await putReport(report);
+
+        currentId = report.id;
+
+        await refreshSuggestions();
+
+        alert(
+            draft
+                ? "Brouillon enregistré."
+                : "Rapport enregistré avec succès."
+        );
+
+    } catch (error) {
+
+        alert(
+            "Échec de l'enregistrement. " +
+            "Vérifie l'espace disponible sur ton appareil."
+        );
+
+        console.error(error);
+    }
+}
+
+// ============================================
+// MÉMORISATION AUTOMATIQUE DES SAISIES
+// ============================================
+
+async function refreshSuggestions() {
+
+    const reports = await getReports();
+
+    const fields = {
+        family: "familyList",
+        reference: "referenceList",
+        defect: "defectList",
+        passDescription: "passList"
+    };
+
+    Object.entries(fields).forEach(([field, listId]) => {
+
+        const values = [...new Set(
+
+            reports
+                .map(report => report[field])
+                .filter(value => typeof value === "string" && value.trim())
+
+        )].sort((a, b) => a.localeCompare(b, "fr"));
+
+        $(listId).innerHTML = "";
+
+        values.forEach(value => {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+
+            $(listId).appendChild(option);
+        });
+    });
+}
+
+// ============================================
+// HISTORIQUE
+// ============================================
+
+async function renderHistory() {
+
+    try {
+
+        const reports = await getReports();
+
+        const search = $("search").value.toLowerCase();
+
+        const filtered = reports.filter(report => {
+
+            return [
+                report.reference,
+                report.family,
+                report.defect,
+                report.order
+            ].join(" ").toLowerCase().includes(search);
+        });
+
+        filtered.sort((a, b) =>
+            String(b.updatedAt).localeCompare(String(a.updatedAt))
+        );
+
+        const container = $("historyList");
+
+        container.innerHTML = "";
+
+        if (!filtered.length) {
+
+            container.innerHTML = `
+                <div class="card">
+                    Aucun rapport trouvé.
+                </div>
+            `;
+
+            return;
+        }
+
+        filtered.forEach(report => {
+
+            const item = document.createElement("div");
+
+            item.className = "card history-item";
+
+            const result = report.extraPass === "oui"
+                ? report.resultAfter
+                : report.resultBefore;
+
+            item.innerHTML = `
+                <h3>${escapeHTML(report.reference || "Sans référence")}</h3>
+
+                <p>${escapeHTML(report.family || "")}</p>
+
+                <p>${escapeHTML(report.defect || "")}</p>
+
+                <p class="small">
+                    ${escapeHTML(report.date || "")}
+                    ${report.draft ? " — Brouillon" : ""}
+                </p>
+
+                <div class="result ${
+                    result === "red" ? "red" :
+                    result === "green" || result === "absent" ? "green" : ""
+                }">
+                    ${escapeHTML(resultText(result))}
+                </div>
+            `;
+
+            const actions = document.createElement("div");
+
+            actions.className = "history-actions";
+
+            const edit = document.createElement("button");
+
+            edit.textContent = "Modifier";
+
+            edit.onclick = () => editReport(report.id);
+
+            const pdf = document.createElement("button");
+
+            pdf.textContent = "PDF";
+            pdf.className = "secondary";
+
+            pdf.onclick = () => previewSaved(report.id);
+
+            const remove = document.createElement("button");
+
+            remove.textContent = "Supprimer";
+            remove.className = "danger";
+
+            remove.onclick = () => deleteReport(report.id);
+
+            actions.append(edit, pdf, remove);
+
+            item.appendChild(actions);
+
+            container.appendChild(item);
+        });
+
+    } catch (error) {
+
+        alert("Impossible de charger l'historique.");
+    }
+}
+
+async function editReport(id) {
+
+    try {
+
+        const report = await getReport(id);
+
+        if (!report) return;
+
+        currentId = report.id;
+
+        [
+            "family",
+            "reference",
+            "order",
+            "quantity",
+            "date",
+            "defect",
+            "description",
+            "passDescription",
+            "notes"
+        ].forEach(field => {
+
+            $(field).value = report[field] ?? "";
+        });
+
+        $("extraPass").value = report.extraPass || "non";
+
+        $("afterStatus").value =
+            report.afterStatus || "present";
+
+        level = report.level || "Fort";
+
+        analyses.before = report.before || emptyAnalysis();
+        analyses.after = report.after || emptyAnalysis();
+
+        photos.before = report.photoBefore || emptyPhoto();
+        photos.after = report.photoAfter || emptyPhoto();
+
+        for (const side of ["before", "after"]) {
+
+            const s = suffix(side);
+
+            $("file" + s).value = "";
+
+            $("editor" + s).classList.toggle(
+                "hidden",
+                !photos[side].original
+            );
+
+            if (photos[side].original) {
+                await redrawPhoto(side);
+            }
+        }
+
+        setLevel(level);
+        togglePass();
+        toggleAfterStatus();
+        showPage("form");
+
+    } catch (error) {
+
+        alert("Impossible d'ouvrir ce rapport.");
+    }
+}
+
+async function deleteReport(id) {
+
+    if (!confirm("Supprimer définitivement ce rapport ?")) {
+        return;
+    }
+
+    try {
+
+        await deleteStoredReport(id);
+
+        if (currentId === id) {
+            currentId = null;
+        }
+
+        await renderHistory();
+        await refreshSuggestions();
+
+    } catch (error) {
+
+        alert("Impossible de supprimer ce rapport.");
+    }
+}
+
+// ============================================
+// GÉNÉRATION DU RAPPORT PDF
+// ============================================
+
+function tableRow(label, value) {
+
+    return `
+        <tr>
+            <td>${escapeHTML(label)}</td>
+            <td>${escapeHTML(value || "Non renseigné")}</td>
+        </tr>
+    `;
+}
+
+function analysisHTML(title, report, side) {
+
+    const analysis = report[side];
+
+    const result = side === "before"
+        ? report.resultBefore
+        : report.resultAfter;
+
+    const color =
+        result === "red" ? "#f6ceca" :
+        result === "green" || result === "absent"
+            ? "#dcebd2" : "#eeeeee";
+
+    let html = `
+        <div class="report-section">
+            <h3>${escapeHTML(title)}</h3>
+            <table class="report-table">
+                ${tableRow("Exigence", report.level)}
+    `;
+
+    if (result !== "absent") {
+
+        html += tableRow(
+            "Contrôle",
+            ROWS[analysis?.row] || "Non renseigné"
+        );
+
+        html += tableRow(
+            "Observation",
+            COLS[analysis?.col] || "Non renseignée"
+        );
+
+        if (analysis?.depth) {
+
+            html += tableRow(
+                "Nature",
+                analysis.depth === "profond"
+                    ? "Profond" : "En surface"
+            );
+        }
+    }
+
+    html += `
+            </table>
+
+            <div class="report-result"
+                 style="background:${color}">
+                ${escapeHTML(resultText(result))}
+            </div>
+        </div>
+    `;
+
+    return html;
+}
+
+function photoHTML(photo, title) {
+
+    const source = photo?.annotated || photo?.original;
+
+    if (!source ||
+        !/^data:image\/(jpeg|png|webp);base64,/i.test(source)) {
+
+        return "";
+    }
+
+    return `
+        <div class="report-section">
+
+            <h3>${escapeHTML(title)}</h3>
+
+            <img class="report-photo"
+                 alt="${escapeHTML(title)}"
+                 src="${escapeHTML(source)}">
+
+        </div>
+    `;
+}
+
+function buildReport(report) {
+
+    let html = `
+        <div class="report-title">
+
+            <p class="small">DOCUMENT QUALITÉ — QUALIREPORT</p>
+
+            <h1>Rapport de non-conformité</h1>
+
+            <p>
+                Date : ${escapeHTML(report.date)}
+                ${report.draft ? " — BROUILLON" : ""}
+            </p>
+
+        </div>
+
+        <div class="report-section">
+
+            <h3>1. Identification</h3>
+
+            <table class="report-table">
+
+                ${tableRow("Famille de pièces", report.family)}
+                ${tableRow("Référence", report.reference)}
+                ${tableRow("N° de commande", report.order)}
+                ${tableRow("Quantité impactée", report.quantity)}
+                ${tableRow("Type de défaut", report.defect)}
+                ${tableRow("Description", report.description)}
+
+            </table>
+
+        </div>
+    `;
+
+    html += photoHTML(
+        report.photoBefore,
+        "2. Photo du défaut initial"
+    );
+
+    html += analysisHTML(
+        "3. Analyse sensorielle initiale",
+        report,
+        "before"
+    );
+
+    html += `
+        <div class="report-section">
+
+            <h3>4. Passe supplémentaire</h3>
+
+            <table class="report-table">
+
+                ${tableRow(
+                    "Passe supplémentaire",
+                    report.extraPass === "oui"
+                        ? "Oui" : "Non — Gamme normale"
+                )}
+
+                ${report.extraPass === "oui"
+                    ? tableRow("Action réalisée", report.passDescription)
+                    : ""}
+
+            </table>
+
+        </div>
+    `;
+
+    if (report.extraPass === "oui") {
+
+        html += photoHTML(
+            report.photoAfter,
+            "5. Photo après correction"
+        );
+
+        html += analysisHTML(
+            "6. Analyse sensorielle après correction",
+            report,
+            "after"
+        );
+    }
+
+    html += `
+        <div class="report-section">
+
+            <h3>Conclusion</h3>
+
+            <p><strong>
+                ${escapeHTML(comparisonText(
+                    report.resultBefore,
+                    report.resultAfter,
+                    report.extraPass
+                ))}
+            </strong></p>
+
+            <p style="white-space:pre-wrap">${escapeHTML(report.notes || "")}</p>
+
+        </div>
+
+        <hr>
+
+        <p class="small">
+            Rapport généré avec QualiReport.
+            Résultats établis selon la grille sensorielle sélectionnée.
+        </p>
+    `;
+
+    $("printArea").innerHTML = html;
+
+    showPage("preview");
+}
+
+function previewCurrent() {
+
+    const report = collectReport();
+
+    if (!validateReport(report)) return;
+
+    buildReport(report);
+}
+
+async function previewSaved(id) {
+
+    try {
+
+        const report = await getReport(id);
+
+        if (report) buildReport(report);
+
+    } catch (error) {
+
+        alert("Impossible de générer l'aperçu.");
+    }
+}
+
+// ============================================
+// SAUVEGARDE ET RESTAURATION
+// ============================================
+
+async function exportBackup() {
+
+    try {
+
+        const reports = await getReports();
+
+        const backup = {
+            application: "QualiReport",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            reports
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(backup)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "QualiReport-Sauvegarde-" +
+            localDate() + ".json";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+
+        alert("Impossible d'exporter les données.");
+    }
+}
+
+function validAnalysis(analysis) {
+
+    if (!analysis || typeof analysis !== "object") {
+        return false;
+    }
+
+    const empty =
+        analysis.row === null &&
+        analysis.col === null;
+
+    const selected =
+        Number.isInteger(analysis.row) &&
+        analysis.row >= 0 &&
+        analysis.row <= 2 &&
+        Number.isInteger(analysis.col) &&
+        analysis.col >= 0 &&
+        analysis.col <= 3;
+
+    return (empty || selected) &&
+        ["", "profond", "surface"].includes(analysis.depth);
+}
+
+function validPhoto(photo) {
+
+    if (!photo || typeof photo !== "object") return false;
+
+    const validSource = source =>
+        source === null ||
+        (typeof source === "string" &&
+         /^data:image\/(jpeg|png|webp);base64,/i.test(source));
+
+    return validSource(photo.original) &&
+        validSource(photo.annotated) &&
+        Array.isArray(photo.strokes) &&
+        photo.strokes.every(stroke =>
+            typeof stroke.color === "string" &&
+            /^#[0-9a-f]{6}$/i.test(stroke.color) &&
+            Number.isFinite(stroke.width) &&
+            stroke.width > 0 &&
+            Array.isArray(stroke.points) &&
+            stroke.points.every(point =>
+                Number.isFinite(point.x) &&
+                Number.isFinite(point.y)
+            )
+        );
+}
+
+async function importBackup(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        const backup = JSON.parse(await file.text());
+
+        if (backup.application !== "QualiReport" ||
+            backup.version !== 1 ||
+            !Array.isArray(backup.reports)) {
+
+            throw new Error("Format invalide");
+        }
+
+        const reports = backup.reports;
+
+        for (const report of reports) {
+
+            if (!report ||
+                typeof report.id !== "string" ||
+                !report.id ||
+                !Object.hasOwn(MATRICES, report.level) ||
+                !validAnalysis(report.before) ||
+                !validAnalysis(report.after) ||
+                !validPhoto(report.photoBefore) ||
+                !validPhoto(report.photoAfter) ||
+                !["oui", "non"].includes(report.extraPass) ||
+                !["present", "absent"].includes(report.afterStatus)) {
+
+                throw new Error("Rapport invalide");
+            }
+
+            report.resultBefore = getResult(
+                "before", report.before,
+                report.level, report.afterStatus
+            );
+
+            report.resultAfter = report.extraPass === "oui"
+                ? getResult("after", report.after,
+                    report.level, report.afterStatus)
+                : "pending";
+        }
+
+        if (!confirm(
+            "Importer " + reports.length +
+            " rapport(s) ? Les rapports ayant le même identifiant seront remplacés."
+        )) return;
+
+        await new Promise((resolve, reject) => {
+
+            const transaction = db.transaction(
+                "reports", "readwrite"
+            );
+
+            const store = transaction.objectStore("reports");
+
+            reports.forEach(report => store.put(report));
+
+            transaction.oncomplete = resolve;
+
+            transaction.onerror = () => reject(transaction.error);
+
+            transaction.onabort = () => reject(
+                transaction.error || new Error("Import annulé")
+            );
+        });
+
+        await refreshSuggestions();
+
+        alert("Sauvegarde restaurée avec succès.");
+
+        await showHistory();
+
+    } catch (error) {
+
+        alert(
+            "Impossible de restaurer cette sauvegarde. " +
+            "Vérifie le fichier JSON et l'espace disponible."
+        );
+
+    } finally {
+
+        event.target.value = "";
+    }
+}
+
+// ============================================
+// INITIALISATION
+// ============================================
+
+async function init() {
+
+    enableDrawing("before");
+    enableDrawing("after");
+
+    newReport(true);
+
+    try {
+
+        await openDatabase();
+        await refreshSuggestions();
+
+    } catch (error) {
+
+        alert(
+            "Le stockage local est indisponible. " +
+            "Les rapports ne pourront pas être enregistrés."
+        );
+    }
+}
+
+init();
+
+</script>
+
+</body>
+</html>
