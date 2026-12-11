@@ -7,17 +7,18 @@
 <meta name="theme-color" content="#17334b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<title>QualiReport V2</title>
+<title>QualiReport V3</title>
 
 <style>
 
 :root {
     --primary: #17334b;
-    --background: #eef2f6;
+    --blue: #2563a4;
+    --orange: #b96c24;
     --red: #d4544d;
     --green: #80a64e;
-    --orange: #e88b39;
     --yellow: #e5c32c;
+    --background: #eef2f6;
     --border: #dce2e8;
 }
 
@@ -46,7 +47,7 @@ header h1 {
 header p {
     margin: 0;
     font-size: 13px;
-    opacity: 0.8;
+    opacity: .8;
 }
 
 main {
@@ -57,7 +58,8 @@ main {
 
 nav {
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 7px;
     margin-bottom: 15px;
 }
 
@@ -86,7 +88,7 @@ h3 {
 
 label {
     display: block;
-    margin: 13px 0 7px;
+    margin: 14px 0 7px;
     font-size: 14px;
     font-weight: bold;
 }
@@ -94,6 +96,7 @@ label {
 input,
 textarea,
 select {
+    display: block;
     width: 100%;
     padding: 12px;
     border: 1px solid #ccd5df;
@@ -105,31 +108,24 @@ select {
 }
 
 textarea {
-    resize: vertical;
     min-height: 85px;
+    resize: vertical;
 }
 
 input:focus,
-select:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
     outline: 2px solid #89a6bf;
 }
 
 button {
     border: 0;
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--primary);
     color: white;
     padding: 13px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: bold;
+    font: bold 14px Arial, sans-serif;
     cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: wait;
 }
 
 button.secondary {
@@ -150,10 +146,9 @@ button.full {
     margin-top: 10px;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+button:disabled {
+    opacity: .5;
+    cursor: wait;
 }
 
 .hidden {
@@ -161,9 +156,113 @@ button.full {
 }
 
 .small {
-    font-size: 12px;
     color: #64748b;
+    font-size: 12px;
     line-height: 1.5;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.home-intro {
+    padding: 12px 2px;
+}
+
+.home-intro h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 16px;
+    text-align: left;
+    color: #243447;
+    border: 1px solid;
+}
+
+.choice.info {
+    background: #eaf2fb;
+    border-color: #9ebcda;
+}
+
+.choice.pass {
+    background: #fff1e1;
+    border-color: #dfb68d;
+}
+
+.choice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    color: white;
+    font-size: 28px;
+}
+
+.choice.info .choice-icon {
+    background: var(--blue);
+}
+
+.choice.pass .choice-icon {
+    background: var(--orange);
+}
+
+.choice strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.choice p {
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.choice.info strong {
+    color: var(--blue);
+}
+
+.choice.pass strong {
+    color: var(--orange);
+}
+
+.type-banner {
+    color: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.type-banner.info {
+    background: var(--blue);
+}
+
+.type-banner.pass {
+    background: var(--orange);
+}
+
+.type-banner h2 {
+    color: white;
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.type-banner p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
 }
 
 .photo-box {
@@ -176,11 +275,11 @@ button.full {
 }
 
 .photo-canvas {
-    display: block;
     width: 100%;
     height: auto;
-    touch-action: none;
+    display: block;
     border-radius: 6px;
+    touch-action: none;
 }
 
 .toolbar {
@@ -197,7 +296,7 @@ button.full {
 }
 
 .toolbar input[type="color"] {
-    width: 43px;
+    width: 42px;
     height: 39px;
     padding: 3px;
 }
@@ -224,7 +323,7 @@ button.full {
 }
 
 .level-moyen {
-    background: var(--orange);
+    background: #e88b39;
 }
 
 .level-faible {
@@ -238,29 +337,26 @@ button.full {
     margin: 12px 0;
 }
 
-.matrix-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e7ecf1;
-    padding: 8px 2px;
-    font-size: 10px;
-    text-align: center;
-    line-height: 1.3;
-}
-
+.matrix-header,
 .matrix-label {
     display: flex;
     align-items: center;
     justify-content: center;
     background: #e7ecf1;
-    font-weight: bold;
     font-size: 10px;
+    text-align: center;
+    padding: 8px 2px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.matrix-label {
+    font-weight: bold;
 }
 
 .matrix-cell {
     position: relative;
-    min-height: 80px;
+    min-height: 81px;
     padding: 0;
     border: 2px solid transparent;
     border-radius: 2px;
@@ -291,15 +387,15 @@ button.full {
 
 .deep {
     position: absolute;
-    top: 6px;
-    left: 3px;
+    top: 5px;
+    left: 2px;
     font-size: 9px;
 }
 
 .surface {
     position: absolute;
-    right: 3px;
-    bottom: 6px;
+    bottom: 5px;
+    right: 2px;
     font-size: 9px;
 }
 
@@ -308,9 +404,9 @@ button.full {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 24px;
-    height: 24px;
-    line-height: 24px;
+    width: 23px;
+    height: 23px;
+    line-height: 23px;
     background: white;
     color: var(--primary);
     border-radius: 50%;
@@ -318,24 +414,20 @@ button.full {
     text-align: center;
 }
 
-.check.prof key {
-    color: black;
-}
-
 .check.prof {
-    left: 27%;
-    top: 35%;
+    left: 26%;
+    top: 34%;
 }
 
 .check.surf {
-    left: 74%;
+    left: 76%;
     top: 66%;
 }
 
 .result {
     background: #edf0f4;
     border-radius: 8px;
-    padding: 13px;
+    padding: 14px;
     font-size: 14px;
     text-align: center;
     font-weight: bold;
@@ -343,59 +435,114 @@ button.full {
 }
 
 .result.red {
-    color: #a82d26;
     background: #fbe4e2;
+    color: #a82d26;
 }
 
 .result.green {
-    color: #37652c;
     background: #e4efdc;
+    color: #37652c;
+}
+
+.warning {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid #dfbd8b;
+    border-radius: 8px;
+    background: #fff3dc;
+    color: #845419;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.filters button {
+    flex: 1;
+    padding: 10px 7px;
+    background: #e7edf3;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.filters button.active {
+    background: var(--primary);
+    color: white;
 }
 
 .history-item {
+    padding: 15px;
     border: 1px solid var(--border);
-    padding: 14px;
-    margin-bottom: 12px;
+    border-left: 4px solid var(--blue);
     border-radius: 10px;
+    margin-bottom: 12px;
     background: white;
 }
 
+.history-item.pass {
+    border-left-color: var(--orange);
+}
+
 .history-item h3 {
-    margin: 0 0 8px;
+    font-size: 18px;
+    margin: 12px 0 6px;
 }
 
 .history-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .history-actions button {
     flex: 1;
 }
 
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.badge.info {
+    color: #23558b;
+    background: #e3eef9;
+}
+
+.badge.pass {
+    color: #a35b1e;
+    background: #fbeddd;
+}
+
 #pdfPreview {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
     background: white;
     border: 1px solid #dce2e8;
     box-shadow: 0 3px 12px #00000015;
 }
 
-footer {
-    color: #718096;
-    font-size: 12px;
-    text-align: center;
-    padding: 20px;
-}
-
 #status {
+    text-align: center;
     color: #37652c;
     font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    padding: 20px;
     text-align: center;
-    margin-top: 10px;
+    color: #718096;
+    font-size: 12px;
 }
 
 @media(max-width: 370px) {
@@ -425,15 +572,15 @@ footer {
 
 <header>
     <h1>▣ QualiReport</h1>
-    <p>Rapports de non-conformité · Version 2.0</p>
+    <p>Contrôle qualité · Version 3.0</p>
 </header>
 
 <main>
 
 <nav>
 
-    <button onclick="newReport()">
-        + Nouveau
+    <button onclick="goHome()">
+        ⌂ Accueil
     </button>
 
     <button class="secondary"
@@ -448,11 +595,126 @@ footer {
 
 </nav>
 
-<!-- ===================================== -->
-<!-- FORMULAIRE                            -->
-<!-- ===================================== -->
+<!-- ====================================== -->
+<!-- ACCUEIL                                -->
+<!-- ====================================== -->
 
-<div id="formPage">
+<div id="homePage">
+
+    <div class="home-intro">
+
+        <h2>Nouveau rapport</h2>
+
+        <p class="small">
+            Choisis le type de rapport à réaliser.
+        </p>
+
+    </div>
+
+    <button class="choice info"
+            onclick="startReport('info')">
+
+        <span class="choice-icon">ⓘ</span>
+
+        <strong>Rapport d'information</strong>
+
+        <p>
+            Signaler un défaut constaté sur la pièce,
+            sans réalisation de passe supplémentaire.
+        </p>
+
+        <p>
+            Une photo et une analyse sensorielle.
+            Pièce acceptable ou non acceptable.
+        </p>
+
+        <span class="small">
+            Créer un rapport d'information →
+        </span>
+
+    </button>
+
+    <button class="choice pass"
+            onclick="startReport('pass')">
+
+        <span class="choice-icon">⚒</span>
+
+        <strong>Rapport de passe supplémentaire</strong>
+
+        <p>
+            Documenter une non-conformité initiale
+            et l'opération corrective réalisée.
+        </p>
+
+        <p>
+            Deux photos et deux analyses sensorielles.
+            Comparaison avant et après.
+        </p>
+
+        <span class="small">
+            Créer un rapport de passe supplémentaire →
+        </span>
+
+    </button>
+
+    <section class="card">
+
+        <h2>Activité qualité</h2>
+
+        <div class="grid">
+
+            <div>
+
+                <p class="small">
+                    Rapports d'information
+                </p>
+
+                <strong id="infoCount"
+                        style="font-size:28px;color:#2563a4">
+                    0
+                </strong>
+
+            </div>
+
+            <div>
+
+                <p class="small">
+                    Passes supplémentaires
+                </p>
+
+                <strong id="passCount"
+                        style="font-size:28px;color:#b96c24">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <button class="full secondary"
+                onclick="showHistory()">
+            Consulter l'historique
+        </button>
+
+    </section>
+
+</div>
+
+<!-- ====================================== -->
+<!-- FORMULAIRE                             -->
+<!-- ====================================== -->
+
+<div id="formPage" class="hidden">
+
+    <div id="typeBanner" class="type-banner info">
+
+        <h2 id="formTitle">
+            Rapport d'information
+        </h2>
+
+        <p id="formSubtitle"></p>
+
+    </div>
 
     <section class="card">
 
@@ -503,6 +765,7 @@ footer {
                 <input id="quantity"
                        type="number"
                        min="1"
+                       max="999999999"
                        step="1"
                        placeholder="Facultatif">
 
@@ -533,13 +796,45 @@ footer {
 
         <datalist id="defectList"></datalist>
 
+        <label for="origin">
+            Origine présumée du défaut
+        </label>
+
+        <select id="origin">
+
+            <option value="">
+                Non renseignée
+            </option>
+
+            <option value="Pièce brute">
+                Pièce brute
+            </option>
+
+            <option value="Usinage">
+                Usinage
+            </option>
+
+            <option value="Manutention">
+                Manutention
+            </option>
+
+            <option value="Autre">
+                Autre
+            </option>
+
+            <option value="Origine inconnue">
+                Origine inconnue
+            </option>
+
+        </select>
+
         <label for="description">
             Description du défaut
         </label>
 
         <textarea id="description"
                   maxlength="350"
-                  placeholder="Description facultative"></textarea>
+                  placeholder="Description et circonstances du constat"></textarea>
 
         <div id="photoBefore"></div>
 
@@ -547,7 +842,9 @@ footer {
 
     <section class="card">
 
-        <h2>03 — Analyse sensorielle initiale</h2>
+        <h2 id="beforeTitle">
+            03 — Analyse de contrôle sensoriel
+        </h2>
 
         <label>Niveau d'exigence *</label>
 
@@ -574,8 +871,8 @@ footer {
         </div>
 
         <p class="small">
-            Sélectionne la case correspondant
-            à ton observation.
+            Sélectionne directement la case
+            correspondant à ton observation.
         </p>
 
         <div id="matrixBefore"></div>
@@ -583,7 +880,7 @@ footer {
         <div id="depthBefore" class="hidden">
 
             <label for="depthSelectBefore">
-                Nature du défaut
+                Nature du défaut *
             </label>
 
             <select id="depthSelectBefore"
@@ -601,108 +898,110 @@ footer {
             Analyse à réaliser
         </div>
 
+        <div id="initialWarning"
+             class="warning hidden">
+
+            Le résultat initial est acceptable.
+            Le rapport de passe supplémentaire est prévu
+            pour une non-conformité initiale.
+
+            <button class="full secondary"
+                    onclick="convertToInformation()">
+                Convertir en rapport d'information
+            </button>
+
+        </div>
+
     </section>
 
-    <section class="card">
+    <!-- Cette partie existe uniquement pour une passe sup. -->
 
-        <h2>04 — Passe supplémentaire</h2>
+    <div id="passFields" class="hidden">
 
-        <label for="extraPass">
-            Une passe supplémentaire a-t-elle été réalisée ?
-        </label>
+        <section class="card">
 
-        <select id="extraPass" onchange="togglePass()">
-
-            <option value="non">
-                Non — Gamme normale
-            </option>
-
-            <option value="oui">
-                Oui — Passe supplémentaire
-            </option>
-
-        </select>
-
-        <div id="passDetails" class="hidden">
+            <h2>04 — Passe supplémentaire</h2>
 
             <label for="passDescription">
-                Description de la passe supplémentaire *
+                Description de l'opération réalisée *
             </label>
 
             <input id="passDescription"
                    list="passList"
                    maxlength="350"
-                   placeholder="Ex. : passe de finition">
+                   placeholder="Ex. : passe de finition supplémentaire">
 
             <datalist id="passList"></datalist>
 
             <div id="photoAfter"></div>
 
-        </div>
+        </section>
 
-    </section>
+        <section class="card">
 
-    <section id="afterSection" class="card hidden">
+            <h2>05 — Analyse après correction</h2>
 
-        <h2>05 — Analyse sensorielle après correction</h2>
+            <p>
+                Niveau d'exigence :
+                <strong id="afterLevel"></strong>
+            </p>
 
-        <p>
-            Niveau d'exigence :
-            <strong id="afterLevel">Fort</strong>
-        </p>
+            <label for="afterStatus">
+                État du défaut après correction
+            </label>
 
-        <label for="afterStatus">
-            État du défaut après correction
-        </label>
+            <select id="afterStatus"
+                    onchange="toggleAfterStatus()">
 
-        <select id="afterStatus"
-                onchange="toggleAfterStatus()">
+                <option value="present">
+                    Défaut encore observable
+                </option>
 
-            <option value="present">
-                Défaut encore observable
-            </option>
+                <option value="absent">
+                    Défaut totalement disparu
+                </option>
 
-            <option value="absent">
-                Défaut totalement disparu
-            </option>
+            </select>
 
-        </select>
+            <div id="afterMatrixSection">
 
-        <div id="afterMatrixSection">
+                <div id="matrixAfter"></div>
 
-            <div id="matrixAfter"></div>
+                <div id="depthAfter" class="hidden">
 
-            <div id="depthAfter" class="hidden">
+                    <label for="depthSelectAfter">
+                        Nature du défaut *
+                    </label>
 
-                <label for="depthSelectAfter">
-                    Nature du défaut
-                </label>
+                    <select id="depthSelectAfter"
+                            onchange="setDepth('after',this.value)">
 
-                <select id="depthSelectAfter"
-                        onchange="setDepth('after',this.value)">
+                        <option value="">Sélectionner</option>
+                        <option value="profond">Profond</option>
+                        <option value="surface">En surface</option>
 
-                    <option value="">Sélectionner</option>
-                    <option value="profond">Profond</option>
-                    <option value="surface">En surface</option>
+                    </select>
 
-                </select>
+                </div>
 
             </div>
 
-        </div>
+            <div id="resultAfter" class="result">
+                Analyse à réaliser
+            </div>
 
-        <div id="resultAfter" class="result">
-            Analyse à réaliser
-        </div>
+        </section>
 
-    </section>
+    </div>
 
     <section class="card">
 
-        <h2>06 — Conclusion</h2>
+        <h2 id="conclusionTitle">
+            04 — Conclusion
+        </h2>
 
         <div id="comparison" class="result">
-            En attente des analyses
+            En attente du contrôle sensoriel
         </div>
 
         <label for="notes">
@@ -711,7 +1010,7 @@ footer {
 
         <textarea id="notes"
                   maxlength="350"
-                  placeholder="Commentaires, remarques..."></textarea>
+                  placeholder="Remarques, informations à transmettre..."></textarea>
 
         <button class="full success"
                 onclick="saveReport(false)">
@@ -725,7 +1024,7 @@ footer {
 
         <button class="full"
                 onclick="previewCurrent()">
-            📄 Aperçu du rapport PDF
+            📄 Générer le rapport PDF
         </button>
 
         <p id="status" role="status"></p>
@@ -734,15 +1033,35 @@ footer {
 
 </div>
 
-<!-- ===================================== -->
-<!-- HISTORIQUE                            -->
-<!-- ===================================== -->
+<!-- ====================================== -->
+<!-- HISTORIQUE                             -->
+<!-- ====================================== -->
 
 <div id="historyPage" class="hidden">
 
     <section class="card">
 
         <h2>Historique des rapports</h2>
+
+        <div class="filters">
+
+            <button id="filterAll"
+                    class="active"
+                    onclick="setFilter('all')">
+                Tous
+            </button>
+
+            <button id="filterInfo"
+                    onclick="setFilter('info')">
+                Information
+            </button>
+
+            <button id="filterPass"
+                    onclick="setFilter('pass')">
+                Passe sup.
+            </button>
+
+        </div>
 
         <input id="search"
                oninput="renderHistory()"
@@ -756,9 +1075,9 @@ footer {
 
 </div>
 
-<!-- ===================================== -->
-<!-- PARAMÈTRES                            -->
-<!-- ===================================== -->
+<!-- ====================================== -->
+<!-- PARAMÈTRES                             -->
+<!-- ====================================== -->
 
 <div id="settingsPage" class="hidden">
 
@@ -767,7 +1086,7 @@ footer {
         <h2>Sauvegarde des données</h2>
 
         <p class="small">
-            Tes rapports et tes photos sont enregistrés
+            Les rapports et les photos sont conservés
             dans le navigateur de cet appareil.
             Effectue régulièrement une sauvegarde.
         </p>
@@ -792,35 +1111,34 @@ footer {
 
         <h2>À propos</h2>
 
-        <p>QualiReport — Version 2.0</p>
+        <p>QualiReport — Version 3.0</p>
 
         <p class="small">
-            Génération de rapports A4 sur une seule page.
+            Rapports d'information et de passe supplémentaire.
+            PDF A4 sur une seule page.
             Stockage local IndexedDB.
-            Aucun serveur de stockage externe.
-            Aucune bibliothèque externe.
+            Aucune dépendance externe.
         </p>
 
     </section>
 
 </div>
 
-<!-- ===================================== -->
-<!-- APERÇU PDF                            -->
-<!-- ===================================== -->
+<!-- ====================================== -->
+<!-- APERÇU PDF                             -->
+<!-- ====================================== -->
 
 <div id="previewPage" class="hidden">
 
     <section class="card">
 
-        <h2>Aperçu du rapport</h2>
+        <h2>Aperçu du rapport PDF</h2>
 
         <p class="small">
-            Format A4 portrait — Page 1 sur 1
+            A4 portrait — Page 1 sur 1
         </p>
 
         <button class="full success"
-                id="downloadButton"
                 onclick="downloadPDF()">
             ↓ Télécharger le PDF
         </button>
@@ -846,7 +1164,7 @@ footer {
 </main>
 
 <footer>
-    QualiReport V2 — Gestion des non-conformités
+    QualiReport V3 — Gestion de la qualité
 </footer>
 
 <script>
@@ -854,10 +1172,12 @@ footer {
 "use strict";
 
 // ============================================
-// CONSTANTES ET VARIABLES
+// CONFIGURATION DES TABLEAUX SENSORIELS
 // ============================================
 
-const $ = id => document.getElementById(id);
+// 0 = Zone rouge
+// 1 = Zone verte
+// 2 = Case mixte : profond / surface
 
 const MATRICES = {
 
@@ -895,7 +1215,10 @@ const COLS = [
 ];
 
 const COLORS = {
+
     primary: "#17334b",
+    info: "#2563a4",
+    pass: "#b96c24",
     red: "#d4544d",
     green: "#80a64e",
     Fort: "#d4544d",
@@ -904,26 +1227,36 @@ const COLORS = {
     border: "#cbd5e1",
     light: "#edf1f5",
     text: "#243447"
+
 };
 
 const FIELDS = [
+
     "family",
     "reference",
     "order",
     "quantity",
     "date",
     "defect",
+    "origin",
     "description",
     "passDescription",
     "notes"
+
 ];
 
+const $ = id => document.getElementById(id);
+
 let db = null;
+let reportType = "info";
 let level = "Fort";
 let currentId = null;
 let currentPreview = null;
+let currentPDF = null;
 let previewReturn = "form";
+let historyFilter = "all";
 let dirty = false;
+let busy = false;
 
 function emptyAnalysis() {
 
@@ -955,21 +1288,33 @@ let photos = {
     after: emptyPhoto()
 };
 
+function own(object, key) {
+
+    return Object.prototype.hasOwnProperty.call(
+        object, key
+    );
+
+}
+
+function clone(value) {
+
+    return JSON.parse(JSON.stringify(value));
+
+}
+
 function suffix(side) {
 
-    return side === "before"
-        ? "Before"
-        : "After";
+    return side === "before" ? "Before" : "After";
 
 }
 
 function localDate() {
 
-    const date = new Date();
+    const d = new Date();
 
-    return date.getFullYear() + "-" +
-        String(date.getMonth() + 1).padStart(2, "0") + "-" +
-        String(date.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
 
 }
 
@@ -977,11 +1322,11 @@ function formatDate(value) {
 
     if (!value) return "Non renseignée";
 
-    const parts = value.split("-");
+    const parts = String(value).split("-");
 
     return parts.length === 3
         ? parts.reverse().join("/")
-        : value;
+        : String(value);
 
 }
 
@@ -1003,7 +1348,9 @@ function escapeHTML(value) {
 function generateId() {
 
     if (window.crypto && crypto.randomUUID) {
+
         return crypto.randomUUID();
+
     }
 
     return Date.now().toString(36) +
@@ -1011,21 +1358,56 @@ function generateId() {
 
 }
 
-function clone(value) {
+function getType(report) {
 
-    return JSON.parse(JSON.stringify(value));
+    if (report.type === "info" ||
+        report.type === "pass") {
+
+        return report.type;
+
+    }
+
+    // Compatibilité avec les anciens rapports V1/V2.
+
+    return report.extraPass === "oui"
+        ? "pass"
+        : "info";
+
+}
+
+function typeLabel(type) {
+
+    return type === "pass"
+        ? "Passe supplémentaire"
+        : "Information";
 
 }
 
 function reportNumber(report) {
 
-    return "NC-" +
-        String(report.date || localDate()).slice(0, 4) +
-        "-" +
+    const prefix =
+        getType(report) === "pass"
+            ? "PS"
+            : "INF";
+
+    const year =
+        String(report.date || localDate()).slice(0, 4);
+
+    const id =
         String(report.id)
             .replace(/[^a-zA-Z0-9]/g, "")
             .slice(0, 8)
             .toUpperCase();
+
+    return prefix + "-" + year + "-" + id;
+
+}
+
+function markDirty() {
+
+    dirty = true;
+
+    $("status").textContent = "";
 
 }
 
@@ -1042,8 +1424,8 @@ function safe(fn) {
             console.error(error);
 
             alert(
-                "Une erreur est survenue : " +
-                (error.message || "Opération impossible.")
+                error.message ||
+                "Une erreur est survenue."
             );
 
         }
@@ -1053,12 +1435,14 @@ function safe(fn) {
 }
 
 // ============================================
-// STOCKAGE LOCAL INDEXEDDB
+// BASE DE DONNÉES INDEXEDDB
 // ============================================
 
 function openDatabase() {
 
     return new Promise((resolve, reject) => {
+
+        // Même base que les versions monofichiers V1/V2.
 
         const request = indexedDB.open(
             "QualiReportDB", 1
@@ -1089,7 +1473,10 @@ function openDatabase() {
 
         request.onerror = () => {
 
-            reject(request.error);
+            reject(
+                request.error ||
+                new Error("Stockage indisponible")
+            );
 
         };
 
@@ -1103,19 +1490,15 @@ function databaseAction(mode, action) {
 
         if (!db) {
 
-            reject(
-                new Error("Stockage local indisponible")
-            );
+            reject(new Error("Stockage local indisponible"));
 
             return;
 
         }
 
-        const transaction =
-            db.transaction("reports", mode);
+        const tx = db.transaction("reports", mode);
 
-        const store =
-            transaction.objectStore("reports");
+        const store = tx.objectStore("reports");
 
         let request;
 
@@ -1131,26 +1514,13 @@ function databaseAction(mode, action) {
 
         }
 
-        transaction.oncomplete = () => {
+        tx.oncomplete = () => resolve(request.result);
 
-            resolve(request.result);
+        tx.onerror = () => reject(tx.error);
 
-        };
-
-        transaction.onerror = () => {
-
-            reject(transaction.error);
-
-        };
-
-        transaction.onabort = () => {
-
-            reject(
-                transaction.error ||
-                new Error("Transaction annulée")
-            );
-
-        };
+        tx.onabort = () => reject(
+            tx.error || new Error("Transaction annulée")
+        );
 
     });
 
@@ -1192,17 +1562,37 @@ function deleteStoredReport(id) {
 
 }
 
+async function updateCounters() {
+
+    const reports = await getReports();
+
+    $("infoCount").textContent =
+        reports.filter(
+            r => getType(r) === "info" && !r.draft
+        ).length;
+
+    $("passCount").textContent =
+        reports.filter(
+            r => getType(r) === "pass" && !r.draft
+        ).length;
+
+}
+
 // ============================================
-// NAVIGATION
+// NAVIGATION ET TYPE DE RAPPORT
 // ============================================
 
 function showPage(page) {
 
+    if (busy) return;
+
     [
+        "home",
         "form",
         "history",
         "settings",
         "preview"
+
     ].forEach(name => {
 
         $(name + "Page").classList.toggle(
@@ -1216,31 +1606,73 @@ function showPage(page) {
 
 }
 
-function markDirty() {
+async function goHome() {
 
-    dirty = true;
+    if (busy) return;
 
-    $("status").textContent = "";
+    showPage("home");
 
-}
+    if (db) {
 
-function newReport(force = false) {
-
-    if (
-        !force &&
-        dirty &&
-        !confirm(
-            "Créer un nouveau rapport ? " +
-            "Les modifications non enregistrées seront perdues."
-        )
-    ) {
-
-        return;
+        await updateCounters();
 
     }
 
+}
+
+function confirmDiscard() {
+
+    return !dirty || confirm(
+        "Les modifications non enregistrées seront perdues. Continuer ?"
+    );
+
+}
+
+function configureReportType(type) {
+
+    reportType = type === "pass" ? "pass" : "info";
+
+    const pass = reportType === "pass";
+
+    $("typeBanner").className =
+        "type-banner " + reportType;
+
+    $("formTitle").textContent = pass
+        ? "Rapport de passe supplémentaire"
+        : "Rapport d'information";
+
+    $("formSubtitle").textContent = pass
+        ? "Non-conformité initiale, opération corrective et résultat après correction."
+        : "Signalement d'un défaut et décision d'acceptabilité sans passe supplémentaire.";
+
+    $("passFields").classList.toggle(
+        "hidden",
+        !pass
+    );
+
+    $("beforeTitle").textContent = pass
+        ? "03 — Analyse sensorielle initiale"
+        : "03 — Analyse de contrôle sensoriel";
+
+    $("conclusionTitle").textContent = pass
+        ? "06 — Conclusion"
+        : "04 — Conclusion";
+
+    $("photoTitleBefore").textContent = pass
+        ? "Photo avant correction"
+        : "Photo du défaut constaté";
+
+    updateResults();
+
+}
+
+function startReport(type) {
+
+    if (busy || !confirmDiscard()) return;
+
     currentId = null;
     currentPreview = null;
+    currentPDF = null;
 
     FIELDS.forEach(field => {
 
@@ -1249,20 +1681,23 @@ function newReport(force = false) {
     });
 
     $("date").value = localDate();
-    $("extraPass").value = "non";
+
     $("afterStatus").value = "present";
 
     analyses = {
+
         before: emptyAnalysis(),
+
         after: emptyAnalysis()
+
     };
 
     removePhoto("before");
     removePhoto("after");
 
-    setLevel("Fort");
+    configureReportType(type);
 
-    togglePass();
+    setLevel("Fort");
 
     toggleAfterStatus();
 
@@ -1274,23 +1709,40 @@ function newReport(force = false) {
 
 }
 
-async function showHistory() {
+function convertToInformation() {
 
-    showPage("history");
+    if (!confirm(
+        "Conserver le constat initial et convertir ce rapport en rapport d'information ? Les données après correction seront retirées."
+    )) return;
 
-    await renderHistory();
+    // Un changement de type produit un nouveau rapport
+    // et ne remplace pas un ancien rapport enregistré.
+
+    currentId = null;
+
+    analyses.after = emptyAnalysis();
+
+    $("passDescription").value = "";
+
+    $("afterStatus").value = "present";
+
+    removePhoto("after");
+
+    configureReportType("info");
+
+    markDirty();
 
 }
 
 // ============================================
-// CONTRÔLE SENSORIEL
+// ANALYSES SENSORIELLES
 // ============================================
 
 function setLevel(value) {
 
-    if (!Object.hasOwn(MATRICES, value)) return;
+    if (!own(MATRICES, value)) return;
 
-    if (value !== level) {
+    if (level !== value) {
 
         analyses.before = emptyAnalysis();
         analyses.after = emptyAnalysis();
@@ -1342,46 +1794,45 @@ function renderMatrix(side) {
 
     });
 
-    MATRICES[level].forEach((row, rowIndex) => {
+    MATRICES[level].forEach((row, ri) => {
 
         html += `
             <div class="matrix-label">
-                ${ROWS[rowIndex]}
+                ${ROWS[ri]}
             </div>
         `;
 
-        row.forEach((value, colIndex) => {
+        row.forEach((value, ci) => {
 
-            const type =
+            const color =
                 value === 0 ? "red" :
                 value === 1 ? "green" :
                 "mixed";
 
             const active =
-                selected.row === rowIndex &&
-                selected.col === colIndex;
+                selected.row === ri &&
+                selected.col === ci;
 
             const description =
-                ROWS[rowIndex] + ", " +
-                COLS[colIndex] + ", " +
+
+                ROWS[ri] + ", " +
+
+                COLS[ci] + ", " +
+
                 (
                     value === 0 ? "Zone rouge" :
                     value === 1 ? "Zone verte" :
-                    "Profond ou en surface"
+                    "Case mixte"
                 );
 
             html += `
                 <button
-                    class="matrix-cell ${type}
-                    ${active ? "selected" : ""}"
                     type="button"
+                    class="matrix-cell ${color}
+                    ${active ? "selected" : ""}"
                     aria-label="${escapeHTML(description)}"
                     aria-pressed="${active}"
-                    onclick="selectCell(
-                        '${side}',
-                        ${rowIndex},
-                        ${colIndex}
-                    )">
+                    onclick="selectCell('${side}',${ri},${ci})">
             `;
 
             if (value === 2) {
@@ -1399,13 +1850,10 @@ function renderMatrix(side) {
 
                 if (value === 2) {
 
-                    if (selected.depth === "profond") {
-                        position = "prof";
-                    }
-
-                    if (selected.depth === "surface") {
-                        position = "surf";
-                    }
+                    position =
+                        selected.depth === "profond"
+                            ? "prof"
+                            : "surf";
 
                 }
 
@@ -1432,11 +1880,14 @@ function renderMatrix(side) {
     $("matrix" + suffix(side)).innerHTML = html;
 
     const mixed =
+
         selected.row !== null &&
+
         selected.col !== null &&
+
         MATRICES[level]
-            [selected.row]
-            [selected.col] === 2;
+            ?.[selected.row]
+            ?.[selected.col] === 2;
 
     $("depth" + suffix(side)).classList.toggle(
         "hidden",
@@ -1451,11 +1902,9 @@ function renderMatrix(side) {
 function selectCell(side, row, col) {
 
     analyses[side] = {
-
         row,
         col,
         depth: ""
-
     };
 
     renderMatrix(side);
@@ -1485,20 +1934,16 @@ function getResult(
     afterStatus = $("afterStatus").value
 ) {
 
-    if (
-        side === "after" &&
-        afterStatus === "absent"
-    ) {
+    if (side === "after" &&
+        afterStatus === "absent") {
 
         return "absent";
 
     }
 
-    if (
-        !analysis ||
+    if (!analysis ||
         analysis.row === null ||
-        analysis.col === null
-    ) {
+        analysis.col === null) {
 
         return "pending";
 
@@ -1571,78 +2016,83 @@ function renderResult(id, result) {
 
 }
 
-function comparisonText(before, after, extraPass) {
+function conclusionText(type, before, after) {
 
     if (before === "pending") {
 
-        return "Analyse initiale à compléter";
+        return "Analyse sensorielle à compléter.";
 
     }
 
-    if (extraPass === "non") {
+    if (type === "info") {
 
-        return "Gamme normale — " +
-            resultText(before);
+        if (before === "green") {
+
+            return "Défaut signalé — Pièce acceptable selon le contrôle sensoriel.";
+
+        }
+
+        return "Défaut signalé — Pièce non acceptable selon le contrôle sensoriel. Aucune passe supplémentaire réalisée.";
 
     }
 
     if (after === "pending") {
 
-        return "Analyse après correction à compléter";
+        return "Analyse après correction à compléter.";
 
     }
 
-    if (after === "absent") {
+    if (before === "red" && after === "absent") {
 
-        return "Défaut totalement disparu après correction";
+        return "Défaut éliminé après la passe supplémentaire.";
 
     }
 
     if (before === "red" && after === "green") {
 
-        return "Rouge → Vert : correction efficace";
+        return "Rouge → Vert : passe supplémentaire efficace selon le contrôle sensoriel.";
 
     }
 
     if (before === "red" && after === "red") {
 
-        return "Rouge → Rouge : défaut toujours non acceptable";
+        return "Rouge → Rouge : correction insuffisante. La pièce reste non acceptable selon le contrôle sensoriel.";
 
     }
 
-    if (before === "green" && after === "green") {
+    // Conservation de la lecture des anciens rapports
+    // qui pouvaient commencer en zone verte.
 
-        return "Vert → Vert : maintien en zone acceptable";
-
-    }
-
-    if (before === "green" && after === "red") {
-
-        return "Vert → Rouge : dégradation du résultat";
-
-    }
-
-    return "Contrôle à compléter";
+    return "Résultat initial : " +
+        resultText(before) +
+        ". Résultat final : " +
+        resultText(after) + ".";
 
 }
 
 function updateResults() {
 
     const before = getResult("before");
+
     const after = getResult("after");
-    const extraPass = $("extraPass").value;
 
     renderResult("resultBefore", before);
 
     renderResult("resultAfter", after);
 
-    $("comparison").className = "result";
+    const pass = reportType === "pass";
+
+    $("initialWarning").classList.toggle(
+        "hidden",
+        !pass || before !== "green"
+    );
 
     $("comparison").textContent =
-        comparisonText(before, after, extraPass);
+        conclusionText(reportType, before, after);
 
-    const finalResult =
-        extraPass === "oui" ? after : before;
+    $("comparison").className = "result";
+
+    const finalResult = pass ? after : before;
 
     if (finalResult === "red") {
 
@@ -1650,34 +2100,12 @@ function updateResults() {
 
     }
 
-    if (
-        finalResult === "green" ||
-        finalResult === "absent"
-    ) {
+    if (finalResult === "green" ||
+        finalResult === "absent") {
 
         $("comparison").classList.add("green");
 
     }
-
-}
-
-function togglePass() {
-
-    const visible = $("extraPass").value === "oui";
-
-    $("passDetails").classList.toggle(
-        "hidden",
-        !visible
-    );
-
-    $("afterSection").classList.toggle(
-        "hidden",
-        !visible
-    );
-
-    updateResults();
-
-    markDirty();
 
 }
 
@@ -1709,12 +2137,14 @@ function createPhotoInterface(side) {
 
         <div class="photo-box">
 
-            <h3>
-                📷 Photo ${
+            <h3 id="photoTitle${s}">
+
+                ${
                     side === "before"
-                    ? "avant correction"
-                    : "après correction"
+                        ? "Photo du défaut"
+                        : "Photo après correction"
                 }
+
             </h3>
 
             <input
@@ -1749,18 +2179,16 @@ function createPhotoInterface(side) {
                     <button
                         class="danger"
                         onclick="removePhoto('${side}')">
-                        Supprimer
+                        Retirer photo
                     </button>
 
                 </div>
 
-                <canvas
-                    class="photo-canvas"
-                    id="canvas${s}">
-                </canvas>
+                <canvas class="photo-canvas"
+                        id="canvas${s}"></canvas>
 
                 <p class="small">
-                    Dessine directement sur la photo
+                    Entoure le défaut directement
                     avec ton doigt ou ton stylet.
                 </p>
 
@@ -1796,7 +2224,9 @@ async function loadPhoto(event, side) {
 
     const file = event.target.files[0];
 
-    if (!file) return;
+    if (!file || busy) return;
+
+    const previousPhoto = photos[side];
 
     const url = URL.createObjectURL(file);
 
@@ -1804,26 +2234,18 @@ async function loadPhoto(event, side) {
 
         const image = await readImage(url);
 
+        if (photos[side] !== previousPhoto) return;
+
         const canvas = $("canvas" + suffix(side));
 
         const ratio = Math.min(
-
             1,
-
-            1600 / Math.max(
-                image.width,
-                image.height
-            )
-
+            1600 / Math.max(image.width, image.height)
         );
 
-        canvas.width = Math.round(
-            image.width * ratio
-        );
+        canvas.width = Math.round(image.width * ratio);
 
-        canvas.height = Math.round(
-            image.height * ratio
-        );
+        canvas.height = Math.round(image.height * ratio);
 
         const ctx = canvas.getContext("2d");
 
@@ -1836,20 +2258,14 @@ async function loadPhoto(event, side) {
         );
 
         ctx.drawImage(
-
             image,
-
             0, 0,
-
             canvas.width,
-
             canvas.height
-
         );
 
-        const original = canvas.toDataURL(
-            "image/jpeg", 0.9
-        );
+        const original =
+            canvas.toDataURL("image/jpeg", 0.9);
 
         photos[side] = {
 
@@ -1869,8 +2285,7 @@ async function loadPhoto(event, side) {
     } catch (error) {
 
         alert(
-            "Impossible de lire cette photo. " +
-            "Essaie une image JPEG ou PNG."
+            "Impossible de lire cette photo. Essaie une image JPEG ou PNG."
         );
 
     } finally {
@@ -1888,24 +2303,20 @@ function drawStroke(ctx, stroke) {
     if (!stroke.points.length) return;
 
     ctx.strokeStyle = stroke.color;
-
     ctx.fillStyle = stroke.color;
-
     ctx.lineWidth = stroke.width;
-
     ctx.lineCap = "round";
-
     ctx.lineJoin = "round";
+
+    ctx.beginPath();
+
+    const first = stroke.points[0];
 
     if (stroke.points.length === 1) {
 
-        const point = stroke.points[0];
-
-        ctx.beginPath();
-
         ctx.arc(
-            point.x,
-            point.y,
+            first.x,
+            first.y,
             stroke.width / 2,
             0,
             Math.PI * 2
@@ -1917,12 +2328,7 @@ function drawStroke(ctx, stroke) {
 
     }
 
-    ctx.beginPath();
-
-    ctx.moveTo(
-        stroke.points[0].x,
-        stroke.points[0].y
-    );
+    ctx.moveTo(first.x, first.y);
 
     stroke.points.slice(1).forEach(point => {
 
@@ -1936,8 +2342,7 @@ function drawStroke(ctx, stroke) {
 
 function enableDrawing(side) {
 
-    const canvas =
-        $("canvas" + suffix(side));
+    const canvas = $("canvas" + suffix(side));
 
     const ctx = canvas.getContext("2d");
 
@@ -1949,100 +2354,85 @@ function enableDrawing(side) {
 
     function point(event) {
 
-        const rect =
-            canvas.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
 
         return {
 
-            x:
-                (event.clientX - rect.left) *
+            x: (event.clientX - rect.left) *
                 canvas.width / rect.width,
 
-            y:
-                (event.clientY - rect.top) *
+            y: (event.clientY - rect.top) *
                 canvas.height / rect.height
 
         };
 
     }
 
-    canvas.addEventListener(
-        "pointerdown",
-        event => {
+    canvas.addEventListener("pointerdown", event => {
 
-            if (!photos[side].original || stroke) {
+        if (!photos[side].original || stroke || busy) {
 
-                return;
-
-            }
-
-            event.preventDefault();
-
-            pointerId = event.pointerId;
-
-            activePhoto = photos[side];
-
-            canvas.setPointerCapture(pointerId);
-
-            stroke = {
-
-                color:
-                    $("color" + suffix(side)).value,
-
-                width:
-                    Math.max(4, canvas.width / 180),
-
-                points: [point(event)]
-
-            };
-
-            drawStroke(ctx, stroke);
+            return;
 
         }
-    );
 
-    canvas.addEventListener(
-        "pointermove",
-        event => {
+        event.preventDefault();
 
-            if (
-                !stroke ||
-                pointerId !== event.pointerId ||
-                activePhoto !== photos[side]
-            ) {
+        pointerId = event.pointerId;
 
-                return;
+        activePhoto = photos[side];
 
-            }
+        canvas.setPointerCapture(pointerId);
 
-            event.preventDefault();
+        stroke = {
 
-            const next = point(event);
+            color: $("color" + suffix(side)).value,
 
-            const previous =
-                stroke.points[stroke.points.length - 1];
+            width: Math.max(4, canvas.width / 180),
 
-            drawStroke(ctx, {
+            points: [point(event)]
 
-                color: stroke.color,
+        };
 
-                width: stroke.width,
+        drawStroke(ctx, stroke);
 
-                points: [previous, next]
+    });
 
-            });
+    canvas.addEventListener("pointermove", event => {
 
-            stroke.points.push(next);
+        if (!stroke ||
+            pointerId !== event.pointerId ||
+            activePhoto !== photos[side]) {
+
+            return;
 
         }
-    );
+
+        event.preventDefault();
+
+        const next = point(event);
+
+        const previous =
+            stroke.points[stroke.points.length - 1];
+
+        drawStroke(ctx, {
+
+            color: stroke.color,
+
+            width: stroke.width,
+
+            points: [previous, next]
+
+        });
+
+        stroke.points.push(next);
+
+    });
 
     function finish(event) {
 
-        if (
-            !stroke ||
-            pointerId !== event.pointerId
-        ) {
+        if (!stroke ||
+            pointerId !== event.pointerId) {
 
             return;
 
@@ -2062,16 +2452,19 @@ function enableDrawing(side) {
         }
 
         stroke = null;
+
         pointerId = null;
+
         activePhoto = null;
 
     }
 
-    canvas.addEventListener("pointerup", finish);
+    ["pointerup", "pointercancel", "lostpointercapture"]
+        .forEach(name => {
 
-    canvas.addEventListener("pointercancel", finish);
+            canvas.addEventListener(name, finish);
 
-    canvas.addEventListener("lostpointercapture", finish);
+        });
 
 }
 
@@ -2083,14 +2476,14 @@ async function redrawPhoto(side) {
 
     const image = await readImage(photo.original);
 
-    if (photo !== photos[side]) return;
+    if (photos[side] !== photo) return;
 
-    const canvas =
-        $("canvas" + suffix(side));
+    const canvas = $("canvas" + suffix(side));
 
     const ctx = canvas.getContext("2d");
 
     canvas.width = image.width;
+
     canvas.height = image.height;
 
     ctx.drawImage(image, 0, 0);
@@ -2101,13 +2494,14 @@ async function redrawPhoto(side) {
 
     });
 
-    photo.annotated = canvas.toDataURL(
-        "image/jpeg", 0.92
-    );
+    photo.annotated =
+        canvas.toDataURL("image/jpeg", 0.92);
 
 }
 
 async function undoPhoto(side) {
+
+    if (busy) return;
 
     photos[side].strokes.pop();
 
@@ -2118,6 +2512,8 @@ async function undoPhoto(side) {
 }
 
 async function resetPhoto(side) {
+
+    if (busy) return;
 
     photos[side].strokes = [];
 
@@ -2150,7 +2546,7 @@ function removePhoto(side) {
 }
 
 // ============================================
-// COLLECTE ET VALIDATION
+// CRÉATION DES RAPPORTS
 // ============================================
 
 function collectReport() {
@@ -2161,43 +2557,41 @@ function collectReport() {
 
     }
 
-    const extraPass = $("extraPass").value;
+    const pass = reportType === "pass";
 
     const report = {
 
         id: currentId,
 
+        type: reportType,
+
         updatedAt: new Date().toISOString(),
 
         level,
 
-        extraPass,
+        extraPass: pass ? "oui" : "non",
 
         before: clone(analyses.before),
 
-        after:
-            extraPass === "oui"
-                ? clone(analyses.after)
-                : emptyAnalysis(),
+        after: pass
+            ? clone(analyses.after)
+            : emptyAnalysis(),
 
-        afterStatus:
-            extraPass === "oui"
-                ? $("afterStatus").value
-                : "present",
+        afterStatus: pass
+            ? $("afterStatus").value
+            : "present",
 
         resultBefore: getResult("before"),
 
-        resultAfter:
-            extraPass === "oui"
-                ? getResult("after")
-                : "pending",
+        resultAfter: pass
+            ? getResult("after")
+            : "pending",
 
         photoBefore: clone(photos.before),
 
-        photoAfter:
-            extraPass === "oui"
-                ? clone(photos.after)
-                : emptyPhoto()
+        photoAfter: pass
+            ? clone(photos.after)
+            : emptyPhoto()
 
     };
 
@@ -2207,7 +2601,7 @@ function collectReport() {
 
     });
 
-    if (extraPass === "non") {
+    if (!pass) {
 
         report.passDescription = "";
 
@@ -2231,11 +2625,11 @@ function validateReport(report) {
 
     };
 
-    for (const [field, message] of Object.entries(required)) {
+    for (const [field, label] of Object.entries(required)) {
 
         if (!report[field]) {
 
-            alert("Renseigne " + message + ".");
+            alert("Renseigne " + label + ".");
 
             $(field).focus();
 
@@ -2245,17 +2639,12 @@ function validateReport(report) {
 
     }
 
-    if (
-        report.quantity !== "" &&
-        (
-            !Number.isInteger(Number(report.quantity)) ||
-            Number(report.quantity) < 1
-        )
-    ) {
+    if (report.quantity !== "" &&
+        (!Number.isInteger(Number(report.quantity)) ||
+         Number(report.quantity) < 1 ||
+         Number(report.quantity) > 999999999)) {
 
-        alert(
-            "La quantité doit être un entier positif."
-        );
+        alert("La quantité doit être un entier positif valide.");
 
         return false;
 
@@ -2263,21 +2652,27 @@ function validateReport(report) {
 
     if (report.resultBefore === "pending") {
 
-        alert(
-            "Complète l'analyse sensorielle initiale."
-        );
+        alert("Complète l'analyse sensorielle.");
 
         return false;
 
     }
 
-    if (report.extraPass === "oui") {
+    if (getType(report) === "pass") {
+
+        if (report.resultBefore !== "red") {
+
+            alert(
+                "Un rapport de passe supplémentaire doit commencer par une non-conformité en zone rouge. Utilise le rapport d'information si la pièce est déjà acceptable."
+            );
+
+            return false;
+
+        }
 
         if (!report.passDescription) {
 
-            alert(
-                "Décris la passe supplémentaire."
-            );
+            alert("Décris la passe supplémentaire.");
 
             return false;
 
@@ -2285,9 +2680,7 @@ function validateReport(report) {
 
         if (report.resultAfter === "pending") {
 
-            alert(
-                "Complète l'analyse après correction."
-            );
+            alert("Complète l'analyse après correction.");
 
             return false;
 
@@ -2299,11 +2692,37 @@ function validateReport(report) {
 
 }
 
+function validatePhotos(report) {
+
+    // Les photos sont facultatives dans cette version.
+    // Une confirmation évite les oublis.
+
+    const missing =
+
+        !report.photoBefore?.original ||
+
+        (
+            getType(report) === "pass" &&
+            !report.photoAfter?.original
+        );
+
+    if (!missing) return true;
+
+    return confirm(
+        "Une ou plusieurs photos sont manquantes. Continuer sans ces photos ?"
+    );
+
+}
+
 async function saveReport(draft = false) {
+
+    if (busy) return;
 
     const report = collectReport();
 
-    if (!draft && !validateReport(report)) {
+    if (!draft &&
+        (!validateReport(report) ||
+         !validatePhotos(report))) {
 
         return;
 
@@ -2311,36 +2730,38 @@ async function saveReport(draft = false) {
 
     report.draft = draft;
 
+    busy = true;
+
     try {
 
         await putReport(report);
-
-        currentId = report.id;
 
         dirty = false;
 
         await refreshSuggestions();
 
-        $("status").textContent =
-            draft
-                ? "✓ Brouillon enregistré."
-                : "✓ Rapport enregistré sur cet appareil.";
+        await updateCounters();
+
+        $("status").textContent = draft
+            ? "✓ Brouillon enregistré."
+            : "✓ Rapport enregistré sur cet appareil.";
 
     } catch (error) {
 
         console.error(error);
 
-        alert(
-            "Impossible d'enregistrer le rapport. " +
-            "Vérifie l'espace de stockage disponible."
-        );
+        alert("Impossible d'enregistrer le rapport.");
+
+    } finally {
+
+        busy = false;
 
     }
 
 }
 
 // ============================================
-// MÉMORISATION DES SAISIES
+// MÉMORISATION AUTOMATIQUE DES SAISIES
 // ============================================
 
 async function refreshSuggestions() {
@@ -2359,7 +2780,7 @@ async function refreshSuggestions() {
 
     };
 
-    Object.entries(fields).forEach(([field, listId]) => {
+    for (const [field, listId] of Object.entries(fields)) {
 
         const values = [...new Set(
 
@@ -2370,16 +2791,13 @@ async function refreshSuggestions() {
                     value.trim()
                 )
 
-        )].sort((a, b) =>
-            a.localeCompare(b, "fr")
-        );
+        )].sort((a, b) => a.localeCompare(b, "fr"));
 
         $(listId).replaceChildren();
 
         values.forEach(value => {
 
-            const option =
-                document.createElement("option");
+            const option = document.createElement("option");
 
             option.value = value;
 
@@ -2387,13 +2805,97 @@ async function refreshSuggestions() {
 
         });
 
-    });
+    }
 
 }
 
 // ============================================
-// HISTORIQUE
+// HISTORIQUE ET FILTRES
 // ============================================
+
+async function showHistory() {
+
+    if (busy) return;
+
+    showPage("history");
+
+    await renderHistory();
+
+}
+
+function setFilter(value) {
+
+    historyFilter = value;
+
+    const buttons = {
+
+        all: "filterAll",
+
+        info: "filterInfo",
+
+        pass: "filterPass"
+
+    };
+
+    Object.entries(buttons).forEach(([key, id]) => {
+
+        $(id).classList.toggle(
+            "active",
+            value === key
+        );
+
+    });
+
+    renderHistory();
+
+}
+
+function normalizeReport(report) {
+
+    report.type = getType(report);
+
+    report.extraPass =
+        report.type === "pass" ? "oui" : "non";
+
+    if (!own(MATRICES, report.level)) {
+
+        throw new Error("Niveau d'exigence invalide.");
+
+    }
+
+    report.afterStatus =
+        report.afterStatus === "absent"
+            ? "absent"
+            : "present";
+
+    report.resultBefore = getResult(
+        "before",
+        report.before,
+        report.level,
+        report.afterStatus
+    );
+
+    report.resultAfter =
+        report.type === "pass"
+
+            ? getResult(
+                "after",
+                report.after,
+                report.level,
+                report.afterStatus
+            )
+
+            : "pending";
+
+    FIELDS.forEach(field => {
+
+        report[field] = String(report[field] ?? "");
+
+    });
+
+    return report;
+
+}
 
 async function renderHistory() {
 
@@ -2406,6 +2908,13 @@ async function renderHistory() {
 
         const filtered = reports.filter(report => {
 
+            if (historyFilter !== "all" &&
+                historyFilter !== getType(report)) {
+
+                return false;
+
+            }
+
             return [
 
                 report.reference,
@@ -2414,11 +2923,11 @@ async function renderHistory() {
 
                 report.defect,
 
-                report.order
+                report.order,
 
-            ].join(" ")
-                .toLowerCase()
-                .includes(search);
+                reportNumber(report)
+
+            ].join(" ").toLowerCase().includes(search);
 
         });
 
@@ -2433,64 +2942,81 @@ async function renderHistory() {
         $("historyCount").textContent =
             filtered.length + " rapport(s)";
 
-        const container = $("historyList");
+        const host = $("historyList");
 
-        container.replaceChildren();
+        host.replaceChildren();
 
         if (!filtered.length) {
 
-            container.innerHTML = `
-                <section class="card">
-                    Aucun rapport enregistré.
-                </section>
-            `;
+            host.innerHTML =
+                '<section class="card">Aucun rapport enregistré.</section>';
 
             return;
 
         }
 
-        filtered.forEach(report => {
+        filtered.forEach(raw => {
+
+            const report = normalizeReport(raw);
+
+            const type = getType(report);
+
+            const result = type === "pass"
+                ? report.resultAfter
+                : report.resultBefore;
+
+            const color =
+
+                result === "red"
+                    ? "red"
+                    : result === "green" ||
+                      result === "absent"
+                        ? "green"
+                        : "";
 
             const item =
                 document.createElement("section");
 
-            item.className = "history-item";
-
-            const result =
-                report.extraPass === "oui"
-                    ? report.resultAfter
-                    : report.resultBefore;
-
-            const color =
-                result === "red" ? "red" :
-                result === "green" ||
-                result === "absent" ? "green" :
-                "";
+            item.className =
+                "history-item " + type;
 
             item.innerHTML = `
 
+                <span class="badge ${type}">
+                    ${typeLabel(type)}
+                </span>
+
                 <h3>
-                    ${escapeHTML(
-                        report.reference || "Sans référence"
-                    )}
+                    ${escapeHTML(report.reference || "Sans référence")}
                 </h3>
 
                 <p>
-                    ${escapeHTML(report.family || "")}
+                    ${escapeHTML(report.family)}
                     —
-                    ${escapeHTML(report.defect || "")}
+                    ${escapeHTML(report.defect)}
                 </p>
 
                 <p class="small">
+
                     ${escapeHTML(formatDate(report.date))}
-                    ·
-                    ${escapeHTML(reportNumber(report))}
+
+                    · ${escapeHTML(reportNumber(report))}
+
                     ${report.draft ? " · Brouillon" : ""}
+
                 </p>
 
                 <div class="result ${color}">
 
-                    ${escapeHTML(resultText(result))}
+                    ${escapeHTML(
+                        type === "pass"
+                            ? conclusionText(
+                                type,
+                                report.resultBefore,
+                                report.resultAfter
+                            )
+                            : resultText(result)
+                    )}
 
                 </div>
 
@@ -2533,7 +3059,7 @@ async function renderHistory() {
 
             item.appendChild(actions);
 
-            container.appendChild(item);
+            host.appendChild(item);
 
         });
 
@@ -2541,9 +3067,7 @@ async function renderHistory() {
 
         console.error(error);
 
-        alert(
-            "Impossible de charger l'historique."
-        );
+        alert("Impossible de charger l'historique.");
 
     }
 
@@ -2551,21 +3075,13 @@ async function renderHistory() {
 
 async function editReport(id) {
 
-    if (
-        dirty &&
-        !confirm(
-            "Ouvrir ce rapport ? Les modifications " +
-            "non enregistrées seront perdues."
-        )
-    ) {
+    if (busy || !confirmDiscard()) return;
 
-        return;
+    const raw = await getReport(id);
 
-    }
+    if (!raw) return;
 
-    const report = await getReport(id);
-
-    if (!report) return;
+    const report = normalizeReport(raw);
 
     currentId = report.id;
 
@@ -2575,16 +3091,9 @@ async function editReport(id) {
 
     });
 
-    $("extraPass").value =
-        report.extraPass || "non";
+    level = report.level;
 
-    $("afterStatus").value =
-        report.afterStatus || "present";
-
-    level = Object.hasOwn(
-        MATRICES,
-        report.level
-    ) ? report.level : "Fort";
+    $("afterStatus").value = report.afterStatus;
 
     analyses.before =
         report.before || emptyAnalysis();
@@ -2617,9 +3126,9 @@ async function editReport(id) {
 
     }
 
-    setLevel(level);
+    configureReportType(report.type);
 
-    togglePass();
+    setLevel(level);
 
     toggleAfterStatus();
 
@@ -2633,13 +3142,11 @@ async function editReport(id) {
 
 async function deleteReport(id) {
 
+    if (busy) return;
+
     if (!confirm(
         "Supprimer définitivement ce rapport ?"
-    )) {
-
-        return;
-
-    }
+    )) return;
 
     await deleteStoredReport(id);
 
@@ -2651,24 +3158,27 @@ async function deleteReport(id) {
 
     await refreshSuggestions();
 
+    await updateCounters();
+
     await renderHistory();
 
 }
 
 // ============================================
-// OUTILS DE DESSIN DU RAPPORT A4
+// OUTILS DE GÉNÉRATION PDF
 // ============================================
 
-// Le rapport est dessiné sur un canvas A4
+// Le rapport est dessiné sur une surface A4
 // de 2480 x 3508 pixels, environ 300 DPI.
 //
-// Les coordonnées ci-dessous utilisent une
-// surface de travail de 210 x 297 millimètres.
+// Les coordonnées sont exprimées en millimètres.
 
 function pdfFont(ctx, size, bold = false) {
 
     ctx.font =
+
         (bold ? "bold " : "") +
+
         size + "px Arial, sans-serif";
 
 }
@@ -2692,11 +3202,7 @@ function pdfText(
 
     ctx.textBaseline = "top";
 
-    ctx.fillText(
-        String(value ?? ""),
-        x,
-        y
-    );
+    ctx.fillText(String(value ?? ""), x, y);
 
     ctx.textAlign = "left";
 
@@ -2743,7 +3249,15 @@ function wrapLines(ctx, value, maxWidth) {
 
     for (const paragraph of paragraphs) {
 
-        const words = paragraph.split(/\s+/);
+        if (!paragraph.trim()) {
+
+            lines.push("");
+
+            continue;
+
+        }
+
+        const words = paragraph.trim().split(/\s+/);
 
         let line = "";
 
@@ -2775,13 +3289,13 @@ function wrapLines(ctx, value, maxWidth) {
 
                 }
 
-                lines.push(
-                    word.slice(0, cut)
-                );
+                lines.push(word.slice(0, cut));
 
                 word = word.slice(cut);
 
             }
+
+            if (!word) continue;
 
             const test =
                 line ? line + " " + word : word;
@@ -2803,7 +3317,7 @@ function wrapLines(ctx, value, maxWidth) {
 
         }
 
-        lines.push(line);
+        if (line) lines.push(line);
 
     }
 
@@ -2819,21 +3333,26 @@ function fitText(
     width,
     height,
     maxSize = 3,
-    minSize = 1.8,
+    minSize = 2.2,
     bold = false,
     color = COLORS.text
 ) {
 
-    let size = maxSize;
+    if (!value) return 0;
 
-    while (size >= minSize - 0.001) {
+    for (
+        let size = maxSize;
+        size >= minSize - 0.001;
+        size -= 0.1
+    ) {
 
         pdfFont(ctx, size, bold);
 
-        const lines =
-            wrapLines(ctx, value, width);
+        const lines = wrapLines(
+            ctx, value, width
+        );
 
-        const lineHeight = size * 1.24;
+        const lineHeight = size * 1.2;
 
         if (lines.length * lineHeight <= height) {
 
@@ -2863,38 +3382,48 @@ function fitText(
 
         }
 
-        size -= 0.1;
-
     }
 
     throw new Error(
-
-        "Un texte est trop long pour tenir lisiblement " +
-        "sur une seule page A4. Raccourcis les descriptions."
-
+        "Un texte est trop long pour tenir lisiblement sur une seule page. Raccourcis les descriptions ou les observations."
     );
 
 }
 
-function sectionTitle(ctx, title, y) {
+function sectionTitle(ctx, title, y, theme) {
 
     pdfRect(
+
         ctx,
+
         10,
+
         y,
+
         190,
+
         6,
-        COLORS.primary
+
+        theme
+
     );
 
     pdfText(
+
         ctx,
+
         title,
+
         12,
-        y + 1.2,
-        3.1,
+
+        y + 1.25,
+
+        3,
+
         "#ffffff",
+
         true
+
     );
 
 }
@@ -2910,10 +3439,8 @@ function centeredLabel(
 
     pdfRect(
         ctx,
-        x,
-        y,
-        width,
-        height,
+        x, y,
+        width, height,
         COLORS.light
     );
 
@@ -2921,7 +3448,7 @@ function centeredLabel(
         ctx,
         label,
         x + width / 2,
-        y + 1.35,
+        y + 1.4,
         3,
         COLORS.primary,
         true,
@@ -2947,13 +3474,9 @@ async function pdfPhoto(
 
         ctx,
 
-        x,
+        x, y,
 
-        y,
-
-        width,
-
-        height,
+        width, height,
 
         "#f4f6f8",
 
@@ -2974,7 +3497,7 @@ async function pdfPhoto(
 
             x + width / 2,
 
-            y + height / 2,
+            y + height / 2 - 1.5,
 
             3,
 
@@ -3021,20 +3544,14 @@ async function pdfPhoto(
 }
 
 // ============================================
-// TABLEAU SENSORIEL DANS LE PDF
+// TABLEAUX SENSORIELS DANS LE PDF
 // ============================================
 
 function drawCheck(ctx, x, y, radius) {
 
     ctx.beginPath();
 
-    ctx.arc(
-        x,
-        y,
-        radius,
-        0,
-        Math.PI * 2
-    );
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
 
     ctx.fillStyle = "#ffffff";
 
@@ -3049,27 +3566,18 @@ function drawCheck(ctx, x, y, radius) {
     ctx.beginPath();
 
     ctx.moveTo(
-
         x - radius * 0.5,
-
         y
-
     );
 
     ctx.lineTo(
-
         x - radius * 0.12,
-
         y + radius * 0.4
-
     );
 
     ctx.lineTo(
-
         x + radius * 0.55,
-
         y - radius * 0.48
-
     );
 
     ctx.strokeStyle = COLORS.primary;
@@ -3100,9 +3608,7 @@ function drawSensorialTable(
 
     if (!matrix) {
 
-        throw new Error(
-            "Niveau d'exigence invalide."
-        );
+        throw new Error("Tableau sensoriel invalide.");
 
     }
 
@@ -3116,22 +3622,16 @@ function drawSensorialTable(
     const rowHeight =
         (height - headerHeight) / 3;
 
-    const fontScale = Math.min(
-        1.15,
-        width / 93.5
-    );
+    const fontScale =
+        Math.min(1.4, width / 93.5);
 
     pdfRect(
 
         ctx,
 
-        x,
+        x, y,
 
-        y,
-
-        leftWidth,
-
-        headerHeight,
+        leftWidth, headerHeight,
 
         COLORS[requirement],
 
@@ -3147,7 +3647,7 @@ function drawSensorialTable(
 
         x + leftWidth / 2,
 
-        y + headerHeight / 2 - 1.4,
+        y + headerHeight / 2 - 1.5,
 
         3 * fontScale,
 
@@ -3168,13 +3668,9 @@ function drawSensorialTable(
 
             ctx,
 
-            cellX,
+            cellX, y,
 
-            y,
-
-            cellWidth,
-
-            headerHeight,
+            cellWidth, headerHeight,
 
             "#edf1f5",
 
@@ -3192,6 +3688,14 @@ function drawSensorialTable(
 
         ];
 
+        const headerFont = Math.min(
+
+            2.3 * fontScale,
+
+            headerHeight / 4
+
+        );
+
         headings.forEach((text, index) => {
 
             pdfText(
@@ -3202,9 +3706,9 @@ function drawSensorialTable(
 
                 cellX + cellWidth / 2,
 
-                y + 1.1 + index * 2.8,
+                y + 0.8 + index * headerHeight / 3.2,
 
-                2.3 * fontScale,
+                headerFont,
 
                 "#222222",
 
@@ -3218,22 +3722,18 @@ function drawSensorialTable(
 
     }
 
-    matrix.forEach((row, rowIndex) => {
+    matrix.forEach((row, ri) => {
 
         const cellY =
-            y + headerHeight + rowIndex * rowHeight;
+            y + headerHeight + ri * rowHeight;
 
         pdfRect(
 
             ctx,
 
-            x,
+            x, cellY,
 
-            cellY,
-
-            leftWidth,
-
-            rowHeight,
+            leftWidth, rowHeight,
 
             "#edf1f5",
 
@@ -3245,11 +3745,11 @@ function drawSensorialTable(
 
             ctx,
 
-            ROWS[rowIndex],
+            ROWS[ri],
 
             x + leftWidth / 2,
 
-            cellY + rowHeight / 2 - 1.2,
+            cellY + rowHeight / 2 - 1.3,
 
             2.3 * fontScale,
 
@@ -3261,23 +3761,18 @@ function drawSensorialTable(
 
         );
 
-        row.forEach((value, colIndex) => {
+        row.forEach((value, ci) => {
 
             const cellX =
-                x + leftWidth +
-                colIndex * cellWidth;
+                x + leftWidth + ci * cellWidth;
 
             pdfRect(
 
                 ctx,
 
-                cellX,
+                cellX, cellY,
 
-                cellY,
-
-                cellWidth,
-
-                rowHeight,
+                cellWidth, rowHeight,
 
                 value === 1
                     ? COLORS.green
@@ -3287,11 +3782,10 @@ function drawSensorialTable(
 
             );
 
-            // Case mixte :
-            // rouge en haut à gauche,
-            // vert en bas à droite.
-
             if (value === 2) {
+
+                // Triangle rouge en haut à gauche,
+                // triangle vert en bas à droite.
 
                 ctx.beginPath();
 
@@ -3353,9 +3847,9 @@ function drawSensorialTable(
 
                     "En surface",
 
-                    cellX + cellWidth - 0.5,
+                    cellX + cellWidth - 0.6,
 
-                    cellY + rowHeight - 2.7,
+                    cellY + rowHeight - 2.6 * fontScale,
 
                     1.85 * fontScale,
 
@@ -3370,9 +3864,12 @@ function drawSensorialTable(
             }
 
             const selected =
+
                 analysis &&
-                analysis.row === rowIndex &&
-                analysis.col === colIndex;
+
+                analysis.row === ri &&
+
+                analysis.col === ci;
 
             if (!selected) return;
 
@@ -3380,19 +3877,19 @@ function drawSensorialTable(
 
                 ctx,
 
-                cellX + 0.7,
+                cellX + 0.6,
 
-                cellY + 0.7,
+                cellY + 0.6,
 
-                cellWidth - 1.4,
+                cellWidth - 1.2,
 
-                rowHeight - 1.4,
+                rowHeight - 1.2,
 
                 null,
 
                 "#ffffff",
 
-                1.2
+                1.1
 
             );
 
@@ -3400,19 +3897,19 @@ function drawSensorialTable(
 
                 ctx,
 
-                cellX + 0.7,
+                cellX + 0.6,
 
-                cellY + 0.7,
+                cellY + 0.6,
 
-                cellWidth - 1.4,
+                cellWidth - 1.2,
 
-                rowHeight - 1.4,
+                rowHeight - 1.2,
 
                 null,
 
                 COLORS.primary,
 
-                0.6
+                0.55
 
             );
 
@@ -3430,7 +3927,7 @@ function drawSensorialTable(
                         cellX + cellWidth * 0.24;
 
                     checkY =
-                        cellY + rowHeight * 0.38;
+                        cellY + rowHeight * 0.37;
 
                 } else if (
                     analysis.depth === "surface"
@@ -3440,7 +3937,7 @@ function drawSensorialTable(
                         cellX + cellWidth * 0.77;
 
                     checkY =
-                        cellY + rowHeight * 0.6;
+                        cellY + rowHeight * 0.59;
 
                 } else {
 
@@ -3452,22 +3949,17 @@ function drawSensorialTable(
 
             const radius = Math.min(
 
-                cellWidth * 0.17,
+                cellWidth * 0.16,
 
-                rowHeight * 0.2
+                rowHeight * 0.18
 
             );
 
             drawCheck(
-
                 ctx,
-
                 checkX,
-
                 checkY,
-
                 radius
-
             );
 
         });
@@ -3476,35 +3968,32 @@ function drawSensorialTable(
 
 }
 
-// ============================================
-// DÉCISION DANS LE PDF
-// ============================================
-
 function drawDecision(
     ctx,
     result,
     x,
     y,
     width,
-    height = 9
+    height = 10
 ) {
 
     let background = "#edf1f5";
+
     let color = "#64748b";
 
     if (result === "red") {
 
         background = "#fbe4e2";
+
         color = "#a82d26";
 
     }
 
-    if (
-        result === "green" ||
-        result === "absent"
-    ) {
+    if (result === "green" ||
+        result === "absent") {
 
         background = "#e4efdc";
+
         color = "#37652c";
 
     }
@@ -3513,13 +4002,9 @@ function drawDecision(
 
         ctx,
 
-        x,
+        x, y,
 
-        y,
-
-        width,
-
-        height,
+        width, height,
 
         background,
 
@@ -3529,9 +4014,9 @@ function drawDecision(
 
     const labels = {
 
-        red: "ZONE ROUGE — Non acceptable",
+        red: "ZONE ROUGE — NON ACCEPTABLE",
 
-        green: "ZONE VERTE — Acceptable",
+        green: "ZONE VERTE — ACCEPTABLE",
 
         absent: "DÉFAUT TOTALEMENT DISPARU",
 
@@ -3555,7 +4040,7 @@ function drawDecision(
 
         3.2,
 
-        2,
+        2.2,
 
         true,
 
@@ -3565,9 +4050,51 @@ function drawDecision(
 
 }
 
-// ============================================
-// BLOC D'ANALYSE SENSORIELLE PDF
-// ============================================
+function criteriaText(report, side) {
+
+    const result = side === "before"
+        ? report.resultBefore
+        : report.resultAfter;
+
+    const analysis = report[side];
+
+    if (result === "absent") {
+
+        return "Aucun défaut résiduel constaté. Aucune case sélectionnée.";
+
+    }
+
+    if (!analysis ||
+        analysis.row === null ||
+        analysis.col === null) {
+
+        return "Analyse non renseignée.";
+
+    }
+
+    let text =
+
+        ROWS[analysis.row] +
+
+        " — " +
+
+        COLS[analysis.col];
+
+    if (analysis.depth) {
+
+        text += " — " +
+
+            (
+                analysis.depth === "profond"
+                    ? "Profond"
+                    : "En surface"
+            );
+
+    }
+
+    return text;
+
+}
 
 function drawAnalysis(
     ctx,
@@ -3575,38 +4102,38 @@ function drawAnalysis(
     side,
     x,
     y,
-    width
+    width,
+    tableHeight = 48
 ) {
 
-    const isBefore = side === "before";
+    const before = side === "before";
 
-    const result =
-        isBefore
-            ? report.resultBefore
-            : report.resultAfter;
+    const result = before
+        ? report.resultBefore
+        : report.resultAfter;
 
-    const analysis = report[side];
+    const title = getType(report) === "info"
+
+        ? "ANALYSE SENSORIELLE"
+
+        : before
+            ? "ANALYSE AVANT"
+            : "ANALYSE APRÈS";
 
     centeredLabel(
 
         ctx,
 
-        isBefore
-            ? "ANALYSE AVANT"
-            : "ANALYSE APRÈS",
+        title,
 
-        x,
-
-        y,
+        x, y,
 
         width
 
     );
 
-    const tableWidth = Math.min(
-        width,
-        130
-    );
+    const tableWidth =
+        Math.min(width, 150);
 
     drawSensorialTable(
 
@@ -3614,7 +4141,7 @@ function drawAnalysis(
 
         report.level,
 
-        result === "absent" ? null : analysis,
+        result === "absent" ? null : report[side],
 
         x + (width - tableWidth) / 2,
 
@@ -3622,68 +4149,29 @@ function drawAnalysis(
 
         tableWidth,
 
-        48
+        tableHeight
 
     );
 
-    let criteria = "";
-
-    if (result === "absent") {
-
-        criteria =
-            "Aucun défaut résiduel constaté. " +
-            "Aucune case sélectionnée.";
-
-    } else if (
-        analysis &&
-        analysis.row !== null &&
-        analysis.col !== null
-    ) {
-
-        criteria =
-
-            (ROWS[analysis.row] || "") +
-
-            " — " +
-
-            (COLS[analysis.col] || "");
-
-        if (analysis.depth) {
-
-            criteria +=
-                " — " +
-
-                (
-                    analysis.depth === "profond"
-                        ? "Profond"
-                        : "En surface"
-                );
-
-        }
-
-    } else {
-
-        criteria = "Analyse non renseignée.";
-
-    }
+    const criteriaY = y + tableHeight + 10;
 
     fitText(
 
         ctx,
 
-        criteria,
+        criteriaText(report, side),
 
         x + 1,
 
-        y + 58,
+        criteriaY,
 
         width - 2,
 
-        9,
+        8,
 
-        2.8,
+        2.9,
 
-        2.1
+        2.2
 
     );
 
@@ -3695,18 +4183,705 @@ function drawAnalysis(
 
         x,
 
-        y + 68,
+        criteriaY + 9,
 
         width,
 
-        9
+        10
 
     );
 
 }
 
 // ============================================
-// GÉNÉRATION DU RAPPORT A4 COMPLET
+// EN-TÊTE COMMUN AUX DEUX RAPPORTS
+// ============================================
+
+function drawReportHeader(ctx, report, theme) {
+
+    const type = getType(report);
+
+    pdfText(
+
+        ctx,
+
+        "QUALIREPORT",
+
+        10, 8,
+
+        6.5,
+
+        theme,
+
+        true
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        "SERVICE CONTRÔLE QUALITÉ",
+
+        10, 16,
+
+        2.5,
+
+        "#64748b"
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        reportNumber(report),
+
+        200, 9,
+
+        3,
+
+        theme,
+
+        true,
+
+        "right"
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        formatDate(report.date),
+
+        200, 13.5,
+
+        3,
+
+        COLORS.text,
+
+        false,
+
+        "right"
+
+    );
+
+    if (report.draft) {
+
+        pdfText(
+
+            ctx,
+
+            "BROUILLON",
+
+            200, 17.5,
+
+            2.6,
+
+            "#b83d36",
+
+            true,
+
+            "right"
+
+        );
+
+    }
+
+    pdfRect(
+
+        ctx,
+
+        10, 22,
+
+        190, 10,
+
+        theme
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        type === "info"
+            ? "RAPPORT D'INFORMATION"
+            : "RAPPORT DE PASSE SUPPLÉMENTAIRE",
+
+        105, 24.5,
+
+        4.4,
+
+        "#ffffff",
+
+        true,
+
+        "center"
+
+    );
+
+}
+
+function drawIdentification(ctx, report, theme) {
+
+    sectionTitle(
+
+        ctx,
+
+        "01 — IDENTIFICATION",
+
+        35,
+
+        theme
+
+    );
+
+    function cell(label, value, x, y, width) {
+
+        pdfRect(
+
+            ctx,
+
+            x, y,
+
+            width, 10,
+
+            "#ffffff",
+
+            COLORS.border
+
+        );
+
+        pdfText(
+
+            ctx,
+
+            label,
+
+            x + 1.5,
+
+            y + 0.8,
+
+            2.1,
+
+            "#64748b"
+
+        );
+
+        fitText(
+
+            ctx,
+
+            value || "Non renseigné",
+
+            x + 1.5,
+
+            y + 3.7,
+
+            width - 3,
+
+            5.8,
+
+            3,
+
+            2.1,
+
+            true
+
+        );
+
+    }
+
+    cell(
+
+        "Famille de pièces",
+
+        report.family,
+
+        10, 43, 95
+
+    );
+
+    cell(
+
+        "Référence",
+
+        report.reference,
+
+        105, 43, 95
+
+    );
+
+    cell(
+
+        "N° de commande",
+
+        report.order,
+
+        10, 53, 95
+
+    );
+
+    cell(
+
+        "Quantité impactée",
+
+        report.quantity
+            ? report.quantity + " pièce(s)"
+            : "Non renseignée",
+
+        105, 53, 95
+
+    );
+
+    let defect =
+        "Défaut : " + (report.defect || "Non renseigné");
+
+    if (report.origin) {
+
+        defect += " — Origine présumée : " + report.origin;
+
+    }
+
+    fitText(
+
+        ctx,
+
+        defect,
+
+        11, 65,
+
+        188, 9,
+
+        3,
+
+        2.2,
+
+        true
+
+    );
+
+    fitText(
+
+        ctx,
+
+        report.description || "",
+
+        11, 75,
+
+        188, 9,
+
+        2.8,
+
+        2.2
+
+    );
+
+}
+
+function drawFooter(ctx, report, theme) {
+
+    pdfRect(
+
+        ctx,
+
+        10, 286,
+
+        190, 0.3,
+
+        theme
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        "QualiReport — " + reportNumber(report),
+
+        10, 288.5,
+
+        2.2,
+
+        "#64748b"
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        "Page 1 / 1",
+
+        200, 288.5,
+
+        2.2,
+
+        "#64748b",
+
+        false,
+
+        "right"
+
+    );
+
+}
+
+// ============================================
+// PDF DU RAPPORT D'INFORMATION
+// ============================================
+
+async function renderInformationPDF(ctx, report) {
+
+    const theme = COLORS.info;
+
+    drawReportHeader(ctx, report, theme);
+
+    drawIdentification(ctx, report, theme);
+
+    sectionTitle(
+
+        ctx,
+
+        "02 — DÉFAUT CONSTATÉ",
+
+        87,
+
+        theme
+
+    );
+
+    await pdfPhoto(
+
+        ctx,
+
+        report.photoBefore,
+
+        10, 95,
+
+        190, 65
+
+    );
+
+    pdfText(
+
+        ctx,
+
+        "Défaut constaté — Aucune passe supplémentaire réalisée.",
+
+        11, 162,
+
+        2.7,
+
+        "#64748b"
+
+    );
+
+    sectionTitle(
+
+        ctx,
+
+        "03 — ANALYSE DE CONTRÔLE SENSORIEL",
+
+        169,
+
+        theme
+
+    );
+
+    drawAnalysis(
+
+        ctx,
+
+        report,
+
+        "before",
+
+        10, 177,
+
+        190, 53
+
+    );
+
+    sectionTitle(
+
+        ctx,
+
+        "04 — CONCLUSION",
+
+        261,
+
+        theme
+
+    );
+
+    const conclusion = conclusionText(
+
+        "info",
+
+        report.resultBefore,
+
+        "pending"
+
+    );
+
+    fitText(
+
+        ctx,
+
+        conclusion,
+
+        11, 269,
+
+        188, 7,
+
+        3,
+
+        2.2,
+
+        true,
+
+        report.resultBefore === "red"
+            ? "#a82d26"
+            : "#37652c"
+
+    );
+
+    fitText(
+
+        ctx,
+
+        report.notes
+            ? "Observations : " + report.notes
+            : "",
+
+        11, 277,
+
+        188, 8,
+
+        2.6,
+
+        2.2
+
+    );
+
+    drawFooter(ctx, report, theme);
+
+}
+
+// ============================================
+// PDF DU RAPPORT DE PASSE SUPPLÉMENTAIRE
+// ============================================
+
+async function renderPassPDF(ctx, report) {
+
+    const theme = COLORS.pass;
+
+    drawReportHeader(ctx, report, theme);
+
+    drawIdentification(ctx, report, theme);
+
+    const width = 93.5;
+
+    const secondX = 106.5;
+
+    sectionTitle(
+
+        ctx,
+
+        "02 — CONSTAT AVANT / APRÈS",
+
+        87,
+
+        theme
+
+    );
+
+    centeredLabel(
+
+        ctx,
+
+        "AVANT CORRECTION",
+
+        10, 95, width
+
+    );
+
+    centeredLabel(
+
+        ctx,
+
+        "APRÈS CORRECTION",
+
+        secondX, 95, width
+
+    );
+
+    await Promise.all([
+
+        pdfPhoto(
+
+            ctx,
+
+            report.photoBefore,
+
+            10, 102,
+
+            width, 46
+
+        ),
+
+        pdfPhoto(
+
+            ctx,
+
+            report.photoAfter,
+
+            secondX, 102,
+
+            width, 46
+
+        )
+
+    ]);
+
+    sectionTitle(
+
+        ctx,
+
+        "03 — OPÉRATION CORRECTIVE",
+
+        151,
+
+        theme
+
+    );
+
+    fitText(
+
+        ctx,
+
+        report.passDescription || "Non renseignée",
+
+        11, 159,
+
+        188, 12,
+
+        3,
+
+        2.2
+
+    );
+
+    sectionTitle(
+
+        ctx,
+
+        "04 — CONTRÔLE SENSORIEL COMPARATIF",
+
+        174,
+
+        theme
+
+    );
+
+    drawAnalysis(
+
+        ctx,
+
+        report,
+
+        "before",
+
+        10, 182,
+
+        width, 43
+
+    );
+
+    drawAnalysis(
+
+        ctx,
+
+        report,
+
+        "after",
+
+        secondX, 182,
+
+        width, 43
+
+    );
+
+    sectionTitle(
+
+        ctx,
+
+        "05 — CONCLUSION",
+
+        256,
+
+        theme
+
+    );
+
+    const conclusion = conclusionText(
+
+        "pass",
+
+        report.resultBefore,
+
+        report.resultAfter
+
+    );
+
+    fitText(
+
+        ctx,
+
+        conclusion,
+
+        11, 264,
+
+        188, 8,
+
+        3,
+
+        2.2,
+
+        true,
+
+        report.resultAfter === "red"
+            ? "#a82d26"
+            : COLORS.primary
+
+    );
+
+    fitText(
+
+        ctx,
+
+        report.notes
+            ? "Observations : " + report.notes
+            : "",
+
+        11, 274,
+
+        188, 11,
+
+        2.7,
+
+        2.2
+
+    );
+
+    drawFooter(ctx, report, theme);
+
+}
+
+// ============================================
+// GÉNÉRATION DE L'APERÇU A4
 // ============================================
 
 async function renderPDF(report) {
@@ -3739,729 +4914,35 @@ async function renderPDF(report) {
 
     ctx.fillRect(0, 0, 210, 297);
 
-    const extraPass =
-        report.extraPass === "oui";
+    if (getType(report) === "info") {
 
-    const columnWidth =
-        extraPass ? 93.5 : 190;
+        await renderInformationPDF(ctx, report);
 
-    const secondX = 106.5;
+    } else {
 
-    // =====================================
-    // EN-TÊTE
-    // =====================================
-
-    pdfText(
-
-        ctx,
-
-        "QUALIREPORT",
-
-        10,
-
-        9,
-
-        6.3,
-
-        COLORS.primary,
-
-        true
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        "SERVICE CONTRÔLE QUALITÉ",
-
-        10,
-
-        17,
-
-        2.5,
-
-        "#64748b"
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        reportNumber(report),
-
-        200,
-
-        10,
-
-        3,
-
-        COLORS.primary,
-
-        true,
-
-        "right"
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        formatDate(report.date),
-
-        200,
-
-        14.5,
-
-        3,
-
-        COLORS.text,
-
-        false,
-
-        "right"
-
-    );
-
-    if (report.draft) {
-
-        pdfText(
-
-            ctx,
-
-            "BROUILLON",
-
-            200,
-
-            18.5,
-
-            2.6,
-
-            "#b83d36",
-
-            true,
-
-            "right"
-
-        );
+        await renderPassPDF(ctx, report);
 
     }
-
-    pdfRect(
-
-        ctx,
-
-        10,
-
-        22,
-
-        190,
-
-        0.8,
-
-        COLORS.primary
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        "RAPPORT DE NON-CONFORMITÉ",
-
-        105,
-
-        26,
-
-        4.7,
-
-        COLORS.primary,
-
-        true,
-
-        "center"
-
-    );
-
-    // =====================================
-    // IDENTIFICATION
-    // =====================================
-
-    sectionTitle(
-
-        ctx,
-
-        "01 — IDENTIFICATION",
-
-        34
-
-    );
-
-    function infoCell(
-        label,
-        value,
-        x,
-        y,
-        width,
-        height = 10
-    ) {
-
-        pdfRect(
-
-            ctx,
-
-            x,
-
-            y,
-
-            width,
-
-            height,
-
-            "#ffffff",
-
-            COLORS.border
-
-        );
-
-        pdfText(
-
-            ctx,
-
-            label,
-
-            x + 1.5,
-
-            y + 1,
-
-            2.1,
-
-            "#64748b"
-
-        );
-
-        fitText(
-
-            ctx,
-
-            value || "Non renseigné",
-
-            x + 1.5,
-
-            y + 4,
-
-            width - 3,
-
-            height - 4.5,
-
-            3,
-
-            1.8,
-
-            true
-
-        );
-
-    }
-
-    infoCell(
-
-        "Famille de pièces",
-
-        report.family,
-
-        10,
-
-        42,
-
-        95
-
-    );
-
-    infoCell(
-
-        "Référence",
-
-        report.reference,
-
-        105,
-
-        42,
-
-        95
-
-    );
-
-    infoCell(
-
-        "N° de commande",
-
-        report.order,
-
-        10,
-
-        52,
-
-        95
-
-    );
-
-    infoCell(
-
-        "Quantité impactée",
-
-        report.quantity
-            ? report.quantity + " pièce(s)"
-            : "Non renseignée",
-
-        105,
-
-        52,
-
-        95
-
-    );
-
-    pdfRect(
-
-        ctx,
-
-        10,
-
-        62,
-
-        190,
-
-        14,
-
-        "#ffffff",
-
-        COLORS.border
-
-    );
-
-    fitText(
-
-        ctx,
-
-        "Type de défaut : " +
-            (report.defect || "Non renseigné"),
-
-        12,
-
-        63.5,
-
-        186,
-
-        4.5,
-
-        3.1,
-
-        2,
-
-        true
-
-    );
-
-    fitText(
-
-        ctx,
-
-        report.description || "",
-
-        12,
-
-        68.5,
-
-        186,
-
-        6.5,
-
-        2.7,
-
-        1.8
-
-    );
-
-    // =====================================
-    // CONSTAT PHOTOGRAPHIQUE
-    // =====================================
-
-    sectionTitle(
-
-        ctx,
-
-        "02 — CONSTAT PHOTOGRAPHIQUE",
-
-        79
-
-    );
-
-    centeredLabel(
-
-        ctx,
-
-        extraPass
-            ? "AVANT CORRECTION"
-            : "DÉFAUT CONSTATÉ",
-
-        10,
-
-        87,
-
-        columnWidth
-
-    );
-
-    await pdfPhoto(
-
-        ctx,
-
-        report.photoBefore,
-
-        10,
-
-        94,
-
-        columnWidth,
-
-        56
-
-    );
-
-    if (extraPass) {
-
-        centeredLabel(
-
-            ctx,
-
-            "APRÈS CORRECTION",
-
-            secondX,
-
-            87,
-
-            columnWidth
-
-        );
-
-        await pdfPhoto(
-
-            ctx,
-
-            report.photoAfter,
-
-            secondX,
-
-            94,
-
-            columnWidth,
-
-            56
-
-        );
-
-    }
-
-    // =====================================
-    // PASSE SUPPLÉMENTAIRE
-    // =====================================
-
-    sectionTitle(
-
-        ctx,
-
-        "03 — PASSE SUPPLÉMENTAIRE",
-
-        153
-
-    );
-
-    fitText(
-
-        ctx,
-
-        extraPass
-
-            ? "Oui — " +
-                (report.passDescription || "Non renseignée")
-
-            : "Non — Défaut constaté sur la gamme normale.",
-
-        12,
-
-        161,
-
-        186,
-
-        12,
-
-        3.2,
-
-        1.8
-
-    );
-
-    // =====================================
-    // ANALYSES SENSORIELLES
-    // =====================================
-
-    sectionTitle(
-
-        ctx,
-
-        "04 — ANALYSE DE CONTRÔLE SENSORIEL",
-
-        176
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        "Niveau d'exigence :",
-
-        62,
-
-        184,
-
-        3,
-
-        COLORS.primary,
-
-        true
-
-    );
-
-    pdfRect(
-
-        ctx,
-
-        106,
-
-        182.8,
-
-        30,
-
-        5.5,
-
-        COLORS[report.level]
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        report.level.toUpperCase(),
-
-        121,
-
-        184,
-
-        3.2,
-
-        "#222222",
-
-        true,
-
-        "center"
-
-    );
-
-    drawAnalysis(
-
-        ctx,
-
-        report,
-
-        "before",
-
-        10,
-
-        190,
-
-        columnWidth
-
-    );
-
-    if (extraPass) {
-
-        drawAnalysis(
-
-            ctx,
-
-            report,
-
-            "after",
-
-            secondX,
-
-            190,
-
-            columnWidth
-
-        );
-
-    }
-
-    // =====================================
-    // CONCLUSION
-    // =====================================
-
-    sectionTitle(
-
-        ctx,
-
-        "05 — CONCLUSION",
-
-        269
-
-    );
-
-    const conclusion = comparisonText(
-
-        report.resultBefore,
-
-        report.resultAfter,
-
-        report.extraPass
-
-    );
-
-    fitText(
-
-        ctx,
-
-        conclusion,
-
-        11,
-
-        277,
-
-        188,
-
-        4.2,
-
-        3.2,
-
-        1.9,
-
-        true,
-
-        COLORS.primary
-
-    );
-
-    fitText(
-
-        ctx,
-
-        report.notes
-            ? "Observations : " + report.notes
-            : "",
-
-        11,
-
-        282,
-
-        188,
-
-        6.5,
-
-        2.6,
-
-        1.8
-
-    );
-
-    // =====================================
-    // PIED DE PAGE
-    // =====================================
-
-    pdfRect(
-
-        ctx,
-
-        10,
-
-        290,
-
-        190,
-
-        0.25,
-
-        COLORS.border
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        "QualiReport — " +
-            reportNumber(report),
-
-        10,
-
-        292,
-
-        2.1,
-
-        "#64748b"
-
-    );
-
-    pdfText(
-
-        ctx,
-
-        "Page 1 / 1",
-
-        200,
-
-        292,
-
-        2.1,
-
-        "#64748b",
-
-        false,
-
-        "right"
-
-    );
 
 }
 
 // ============================================
-// CRÉATION DU VÉRITABLE FICHIER PDF
+// GÉNÉRATEUR PDF AUTONOME
 // ============================================
 
-// Générateur PDF autonome.
-// Aucune dépendance externe.
-//
-// Le document contient une seule page A4,
-// avec le rapport haute résolution intégré.
+// Le fichier contient exactement une page A4.
+// Aucune bibliothèque externe n'est nécessaire.
 
 function createPDFBlob() {
 
     const canvas = $("pdfPreview");
 
-    const jpeg = canvas.toDataURL(
-        "image/jpeg",
-        0.95
-    );
+    const jpeg =
+        canvas.toDataURL("image/jpeg", 0.95);
 
-    const base64 = jpeg.split(",")[1];
+    const raw = atob(jpeg.split(",")[1]);
 
-    const raw = atob(base64);
-
-    const imageBytes =
-        new Uint8Array(raw.length);
+    const imageBytes = new Uint8Array(raw.length);
 
     for (let i = 0; i < raw.length; i++) {
 
@@ -4506,11 +4987,9 @@ function createPDFBlob() {
 
     append("%PDF-1.4\n");
 
-    append(
-        new Uint8Array([
-            37, 226, 227, 207, 211, 10
-        ])
-    );
+    append(new Uint8Array([
+        37, 226, 227, 207, 211, 10
+    ]));
 
     object(
 
@@ -4586,8 +5065,7 @@ function createPDFBlob() {
 
         "Q\n";
 
-    const commandBytes =
-        encoder.encode(commands);
+    const commandBytes = encoder.encode(commands);
 
     offsets[5] = position;
 
@@ -4647,6 +5125,117 @@ function createPDFBlob() {
 
 }
 
+// ============================================
+// APERÇU DU RAPPORT ACTUEL
+// ============================================
+
+async function previewCurrent() {
+
+    if (busy) return;
+
+    const report = collectReport();
+
+    if (!validateReport(report)) return;
+
+    if (!validatePhotos(report)) return;
+
+    report.draft = false;
+
+    let success = false;
+
+    busy = true;
+
+    try {
+
+        await renderPDF(report);
+
+        const pdf = createPDFBlob();
+
+        await putReport(report);
+
+        currentPreview = report;
+
+        currentPDF = pdf;
+
+        currentId = report.id;
+
+        previewReturn = "form";
+
+        dirty = false;
+
+        await refreshSuggestions();
+
+        await updateCounters();
+
+        success = true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            error.message ||
+            "Impossible de générer le rapport."
+        );
+
+    } finally {
+
+        busy = false;
+
+    }
+
+    if (success) {
+
+        showPage("preview");
+
+    }
+
+}
+
+async function previewSaved(id) {
+
+    if (busy) return;
+
+    let success = false;
+
+    busy = true;
+
+    try {
+
+        const raw = await getReport(id);
+
+        if (!raw) return;
+
+        const report = normalizeReport(raw);
+
+        await renderPDF(report);
+
+        currentPDF = createPDFBlob();
+
+        currentPreview = report;
+
+        previewReturn = "history";
+
+        success = true;
+
+    } finally {
+
+        busy = false;
+
+    }
+
+    if (success) {
+
+        showPage("preview");
+
+    }
+
+}
+
+// ============================================
+// TÉLÉCHARGEMENT ET PARTAGE DU RAPPORT
+// ============================================
+
 function pdfFilename(report) {
 
     const reference = String(
@@ -4659,75 +5248,10 @@ function pdfFilename(report) {
 
         "_"
 
-    );
+    ).slice(0, 80);
 
-    return (
-
-        reportNumber(report) +
-
-        "_" +
-
-        reference +
-
-        ".pdf"
-
-    );
-
-}
-
-// ============================================
-// APERÇU ET TÉLÉCHARGEMENT PDF
-// ============================================
-
-async function previewCurrent() {
-
-    const report = collectReport();
-
-    if (!validateReport(report)) return;
-
-    report.draft = false;
-
-    previewReturn = "form";
-
-    try {
-
-        await renderPDF(report);
-
-        await putReport(report);
-
-        currentId = report.id;
-
-        dirty = false;
-
-        currentPreview = report;
-
-        await refreshSuggestions();
-
-        showPage("preview");
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert(error.message);
-
-    }
-
-}
-
-async function previewSaved(id) {
-
-    const report = await getReport(id);
-
-    if (!report) return;
-
-    previewReturn = "history";
-
-    await renderPDF(report);
-
-    currentPreview = report;
-
-    showPage("preview");
+    return reportNumber(report) +
+        "_" + reference + ".pdf";
 
 }
 
@@ -4759,49 +5283,33 @@ function downloadBlob(blob, filename) {
 
 function downloadPDF() {
 
-    if (!currentPreview) {
+    if (!currentPDF || !currentPreview) {
 
-        alert("Aucun rapport à télécharger.");
+        alert("Aucun PDF disponible.");
 
         return;
 
     }
 
-    try {
+    downloadBlob(
 
-        const blob = createPDFBlob();
+        currentPDF,
 
-        downloadBlob(
+        pdfFilename(currentPreview)
 
-            blob,
-
-            pdfFilename(currentPreview)
-
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert(
-            "Impossible de générer le PDF."
-        );
-
-    }
+    );
 
 }
 
 async function sharePDF() {
 
-    if (!currentPreview) return;
+    if (!currentPDF || !currentPreview) return;
 
     try {
 
-        const blob = createPDFBlob();
-
         const file = new File(
 
-            [blob],
+            [currentPDF],
 
             pdfFilename(currentPreview),
 
@@ -4821,7 +5329,7 @@ async function sharePDF() {
 
             await navigator.share({
 
-                title: "Rapport de non-conformité",
+                title: typeLabel(getType(currentPreview)),
 
                 files: [file]
 
@@ -4837,8 +5345,6 @@ async function sharePDF() {
 
         if (error.name !== "AbortError") {
 
-            console.error(error);
-
             downloadPDF();
 
         }
@@ -4848,7 +5354,7 @@ async function sharePDF() {
 }
 
 // ============================================
-// SAUVEGARDE ET RESTAURATION
+// SAUVEGARDE DES RAPPORTS
 // ============================================
 
 async function exportBackup() {
@@ -4862,6 +5368,8 @@ async function exportBackup() {
             application: "QualiReport",
 
             version: 1,
+
+            appVersion: 3,
 
             exportedAt: new Date().toISOString(),
 
@@ -4893,9 +5401,7 @@ async function exportBackup() {
 
         console.error(error);
 
-        alert(
-            "Impossible d'exporter les données."
-        );
+        alert("Impossible d'exporter les données.");
 
     }
 
@@ -4903,17 +5409,17 @@ async function exportBackup() {
 
 function validAnalysis(analysis) {
 
-    if (
-        !analysis ||
-        typeof analysis !== "object"
-    ) {
+    if (!analysis ||
+        typeof analysis !== "object") {
 
         return false;
 
     }
 
     const empty =
+
         analysis.row === null &&
+
         analysis.col === null;
 
     const selected =
@@ -4943,10 +5449,8 @@ function validAnalysis(analysis) {
 
 function validPhoto(photo) {
 
-    if (
-        !photo ||
-        typeof photo !== "object"
-    ) {
+    if (!photo ||
+        typeof photo !== "object") {
 
         return false;
 
@@ -4960,8 +5464,7 @@ function validPhoto(photo) {
 
             typeof source === "string" &&
 
-            /^data:image\/(jpeg|png|webp);base64,/i
-                .test(source)
+            /^data:image\/(jpeg|png|webp);base64,/i.test(source)
 
         );
 
@@ -5007,7 +5510,7 @@ async function importBackup(event) {
 
     const file = event.target.files[0];
 
-    if (!file) return;
+    if (!file || busy) return;
 
     try {
 
@@ -5025,15 +5528,13 @@ async function importBackup(event) {
 
         ) {
 
-            throw new Error(
-                "Format de sauvegarde invalide"
-            );
+            throw new Error("Format de sauvegarde invalide.");
 
         }
 
-        const reports = backup.reports;
+        const reports = [];
 
-        for (const report of reports) {
+        for (const report of backup.reports) {
 
             if (
 
@@ -5043,10 +5544,7 @@ async function importBackup(event) {
 
                 !report.id ||
 
-                !Object.hasOwn(
-                    MATRICES,
-                    report.level
-                ) ||
+                !own(MATRICES, report.level) ||
 
                 !validAnalysis(report.before) ||
 
@@ -5056,57 +5554,28 @@ async function importBackup(event) {
 
                 !validPhoto(report.photoAfter) ||
 
-                !["oui", "non"]
-                    .includes(report.extraPass) ||
+                !["oui", "non"].includes(report.extraPass) ||
 
-                !["present", "absent"]
-                    .includes(report.afterStatus)
+                !["present", "absent"].includes(report.afterStatus)
 
             ) {
 
                 throw new Error(
-                    "Rapport invalide dans la sauvegarde"
+                    "Rapport invalide dans la sauvegarde."
                 );
 
             }
 
-            FIELDS.forEach(field => {
+            if (
+                report.type !== undefined &&
+                !["info", "pass"].includes(report.type)
+            ) {
 
-                report[field] = String(
-                    report[field] ?? ""
-                );
+                throw new Error("Type de rapport invalide.");
 
-            });
+            }
 
-            report.resultBefore = getResult(
-
-                "before",
-
-                report.before,
-
-                report.level,
-
-                report.afterStatus
-
-            );
-
-            report.resultAfter =
-
-                report.extraPass === "oui"
-
-                    ? getResult(
-
-                        "after",
-
-                        report.after,
-
-                        report.level,
-
-                        report.afterStatus
-
-                    )
-
-                    : "pending";
+            reports.push(normalizeReport(report));
 
         }
 
@@ -5116,31 +5585,27 @@ async function importBackup(event) {
 
             reports.length +
 
-            " rapport(s) ? Les rapports ayant " +
+            " rapport(s) ? Les rapports ayant un identifiant identique seront remplacés."
 
-            "un identifiant identique seront remplacés."
-
-        )) {
-
-            return;
-
-        }
+        )) return;
 
         await new Promise((resolve, reject) => {
 
-            const transaction =
+            if (!db) {
 
-                db.transaction(
-
-                    "reports",
-
-                    "readwrite"
-
+                reject(
+                    new Error("Stockage indisponible.")
                 );
 
-            const store =
+                return;
 
-                transaction.objectStore("reports");
+            }
+
+            const tx =
+                db.transaction("reports", "readwrite");
+
+            const store =
+                tx.objectStore("reports");
 
             reports.forEach(report => {
 
@@ -5148,33 +5613,25 @@ async function importBackup(event) {
 
             });
 
-            transaction.oncomplete = resolve;
+            tx.oncomplete = resolve;
 
-            transaction.onerror = () => {
+            tx.onerror = () => reject(tx.error);
 
-                reject(transaction.error);
+            tx.onabort = () => reject(
 
-            };
+                tx.error ||
 
-            transaction.onabort = () => {
+                new Error("Import annulé.")
 
-                reject(
-
-                    transaction.error ||
-
-                    new Error("Import annulé")
-
-                );
-
-            };
+            );
 
         });
 
         await refreshSuggestions();
 
-        alert(
-            "Sauvegarde restaurée avec succès."
-        );
+        await updateCounters();
+
+        alert("Sauvegarde restaurée avec succès.");
 
         await showHistory();
 
@@ -5199,7 +5656,7 @@ async function importBackup(event) {
 }
 
 // ============================================
-// INITIALISATION DE L'APPLICATION
+// INITIALISATION
 // ============================================
 
 async function init() {
@@ -5220,7 +5677,17 @@ async function init() {
 
     });
 
-    newReport(true);
+    $("date").value = localDate();
+
+    configureReportType("info");
+
+    setLevel("Fort");
+
+    toggleAfterStatus();
+
+    dirty = false;
+
+    showPage("home");
 
     try {
 
@@ -5228,21 +5695,33 @@ async function init() {
 
         await refreshSuggestions();
 
+        await updateCounters();
+
     } catch (error) {
 
         console.error(error);
 
         alert(
 
-            "Le stockage local est indisponible. " +
-
-            "Les rapports ne pourront pas être enregistrés."
+            "Le stockage local est indisponible. Les rapports ne pourront pas être enregistrés."
 
         );
 
     }
 
 }
+
+window.addEventListener("beforeunload", event => {
+
+    if (dirty) {
+
+        event.preventDefault();
+
+        event.returnValue = "";
+
+    }
+
+});
 
 init();
 
